@@ -590,7 +590,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 #publicNotice article{padding-bottom:9px}
 #tab-incense .offering-btn[aria-pressed=true]{background:#572217}
 #tab-incense .offering-btn img{pointer-events:none}
-</style><style>.calendar-bar #templeDate{white-space:nowrap;font-variant-numeric:normal;letter-spacing:0;font-size:11px}@media(max-width:360px){.calendar-bar #templeDate{font-size:10px}.calendar-bar #headerStatusText{font-size:9px;letter-spacing:0}}</style></head>
+</style><style>.calendar-bar #templeDate{white-space:nowrap;font-variant-numeric:normal;letter-spacing:0;font-size:11px}@media(max-width:360px){.calendar-bar #templeDate{font-size:10px}.calendar-bar #headerStatusText{font-size:9px;letter-spacing:0}}</style><style id="seal-v15">.temple-brand .temple-seal{display:block!important;box-sizing:border-box;width:38px;height:38px;padding:0;border:0;outline:0;flex:0 0 38px;color:#a32b22}.temple-brand .temple-seal svg{display:block;width:100%;height:100%;max-width:none;max-height:none}@media(max-width:350px){.temple-brand .temple-seal{width:30px;height:30px;flex-basis:30px}}</style>
+</head>
 <body>
 
   <div class="app-shell" id="appShell">
@@ -604,7 +605,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       </div>
       <div class="official-masthead">
         <button id="templeAboutBtn" class="temple-brand" type="button" aria-label="靈佑宮歷史沿革">
-          <span class="temple-seal" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="2" y="2" width="60" height="60" rx="2" fill="none" stroke="currentColor" stroke-width="4"/><path d="M5 21H59" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-family="Noto Serif TC, serif" font-weight="900" text-anchor="middle"><text x="32" y="17" font-size="14">靈佑宮</text><text x="44" y="39" font-size="19">天</text><text x="44" y="57" font-size="19">上</text><text x="20" y="39" font-size="19">聖</text><text x="20" y="57" font-size="19">母</text></g></svg></span>
+          <span class="temple-seal" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="2" y="2" width="60" height="60" rx="2" fill="none" stroke="currentColor" stroke-width="4"/><path d="M5 21H59" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-family="Noto Serif TC, serif" font-weight="900" text-anchor="middle"><text x="32" y="17" font-size="14">靈佑宮</text><text x="44" y="39" font-size="19">天</text><text x="44" y="57" font-size="19">上</text><text x="20" y="39" font-size="19">聖</text><text x="20" y="57" font-size="19">母</text></g></svg></span>
           <span class="temple-wordmark"><strong>靈佑宮</strong><small>線上香客服務</small></span>
         </button>
         <div class="masthead-tools">
@@ -743,7 +744,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
             擲筊請示
           </button>
           <button id="subTabFortuneBtn" class="sub-tab-btn flex-1 py-1.5 rounded-full text-xs font-bold transition text-[#d6b896]">
-            靈籤求詩
+            求取靈籤
           </button>
         </div>
 
@@ -801,7 +802,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
           </div>
         </div>
 
-        <!-- 子面板 B：靈籤求詩 -->
+        <!-- 子面板 B：求取靈籤 -->
         <div id="subpanel-fortune" class="hidden flex-1 flex flex-col justify-between min-h-0 pt-2">
           <div class="flex-1 flex flex-col items-center justify-center min-h-0">
             <div class="relative h-44 w-40 flex items-end justify-center select-none cursor-pointer" id="tubeContainer" title="點擊搖籤筒">
@@ -1074,7 +1075,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         </div>
         <div id="publicGuide" class="public-copy hidden">
           <article><h4>上香與供品</h4><p>敬備供品後上香，待三拜禮成，方可持符過爐。增添或撤換供品後請重新上香。</p></article>
-          <article><h4>求籤與擲筊</h4><p>本宮一事一籤。請於靈籤求詩默稟姓名、住處及所問之事，毋須輸入個資。先得一聖筊始可抽籤，再為該籤連擲三聖筊才可解籤。中途遇笑筊或陰筊即退籤，重新請示。一般問事的筊數另計。</p></article>
+          <article><h4>求籤與擲筊</h4><p>本宮一事一籤。請於求取靈籤默稟姓名、住處及所問之事，毋須輸入個資。先得一聖筊始可抽籤，再為該籤連擲三聖筊才可解籤。中途遇笑筊或陰筊即退籤，重新請示。一般問事的筊數另計。</p></article>
           <article><h4>安燈與化金</h4><p>依所願選擇燈種及登記姓名，紙帛依所求事項備置。線上各項祈福均無須匯款或提供聯絡資料。</p></article>
         </div>
         <footer class="mt-5 pt-3 border-t border-[#d4bea0] text-[10px] text-[#8a7058] leading-relaxed">靈佑宮線上香客服務 · 宮務資訊<br><details><summary>網站說明與圖像來源</summary>宮名、地址與沿革均為虛構，外觀與媽祖聖像均為合成示意圖。請勿依址前往。</details>本站不受理捐款。</footer>
@@ -2440,7 +2441,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         ['echo','巡驗有聲，停下方知有無回聲。','查閱陳添財紀錄後，敲木魚至少七次，停手約兩秒。'],
         ['lamp_chuntao','第八聲來自另一盞燈。','查閱乙七林宅代登的續燈紀錄。'],
         ['plaque_back','供案舊例藏在舊漆下。','到大殿點擊「靈佑宮」牌匾。'],
-        ['fortune_5','舊例問供食。','在靈籤求詩展開第五籤。'],
+        ['fortune_5','舊例問供食。','在求取靈籤展開第五籤。'],
         ['fortune_20','舊例問符字。','重新請筊、抽籤，再連得三聖筊，展開第二十籤。'],
         ['fortune_13','舊例問歸途。','重新請筊、抽籤，再連得三聖筊，展開第十三籤。'],
         ['amulet_truth','她未領的晚食仍無人取走。','只留清茶與素果，按「上香祈福」，禮成再按「平安符過爐」。'],
@@ -2459,7 +2460,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       echo:'回到木魚台，依管理戶備忘完成一巡，最後不要再敲。',
       lamp_chuntao:'核對校音紀錄回傳的位置，再打開該燈續錄。',
       plaque_back:'舊匾仍懸在正殿，可以查閱它的落款。',
-      fortune_5:'在靈籤求詩中問供食；先請得一聖筊，抽出後另連得三聖筊。',
+      fortune_5:'在求取靈籤中問供食；先請得一聖筊，抽出後另連得三聖筊。',
       fortune_20:'沿舊籤次序再問一次，對照符面與符背。',
       fortune_13:'再問遠行之禮，勿以賀歲之禮代之。',
       amulet_truth:'乙七寫了兩樣未領之物；供桌不可再添其他供品。上香禮成後，才可繞爐三匝。',
@@ -2488,7 +2489,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       updateLedgerBadge();
 
       const list = document.getElementById('ledgerList');
-      list.innerHTML = !started ? `<div style="padding:16px;line-height:2.4;border-block:1px solid #bc976c">線上上香　${state.incenseTotal} 柱<br>靜心木魚　${state.muyuCount} 響<br>靈籤求詩　${state.drawCount} 次<br>安燈查詢　請至「平安燈」選取燈位，查閱本期登記與續燈紀錄。</div>` : state.clues.map(c => `
+      list.innerHTML = !started ? `<div style="padding:16px;line-height:2.4;border-block:1px solid #bc976c">線上上香　${state.incenseTotal} 柱<br>靜心木魚　${state.muyuCount} 響<br>求取靈籤　${state.drawCount} 次<br>安燈查詢　請至「平安燈」選取燈位，查閱本期登記與續燈紀錄。</div>` : state.clues.map(c => `
         <div class="bg-white/60 border border-[#991b1b]/25 rounded-xl p-2.5">
           <div class="font-bold text-[#991b1b] text-[11px] mb-1">${c.title}</div>
           <p class="text-[11px] leading-relaxed whitespace-pre-line text-[#2b1812]">${c.text}</p>
