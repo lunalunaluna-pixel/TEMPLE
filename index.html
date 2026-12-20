@@ -541,7 +541,15 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 #publicAbout .source p,.public-copy p,#lampHistoryText,#ledgerList p{font-size:13px;line-height:1.85}
 #lampHistoryBtn,#dutyHint{font-size:13px}
 #lampDetailModal .paper-slip{max-height:85dvh;overflow:auto}
-#subpanel-fortune{justify-content:center;gap:0;overflow:auto}
+#subpanel-fortune{justify-content:safe center;gap:0;overflow:auto}
+@media(max-height:760px){
+ #tab-divination #subpanel-fortune>div:first-child{min-height:0;padding-top:3px}
+ #tubeContainer{height:134px}
+ #tubeSvg{height:108px}
+ #fortuneStepHint{min-height:36px;margin:4px 0}
+ #subpanel-fortune #lotPair{height:52px}
+ #lotPair>div:first-child,#lotPair>div:last-child{width:70px}
+}
 #subpanel-fortune>div:first-child{min-height:235px;flex:0 0 auto}
 #subpanel-fortune>div:last-child{flex:none;width:100%;padding:0}
 #lotPair{display:flex;justify-content:center;gap:14px;height:61px;pointer-events:none;position:relative;z-index:5}
@@ -847,6 +855,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
             <div id="lotPair"><div id="lotL"></div><div id="lotR"></div></div>
             <div id="lotProgress">請示求籤　／　抽籤　／　連續三聖筊</div>
             <button id="drawStickBtn" class="btn-crimson" type="button">擲筊請示求籤</button>
+            <select id="lotIndex" aria-label="六十甲子籤詩查閱" style="display:block;margin:4px auto 0;max-width:100%;font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;background:#301813;color:#efd5a1;border:1px solid #896042"><option value="">六十甲子籤詩查閱</option></select>
           </div>
         </div>
       </section>
@@ -1057,7 +1066,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
           <p>背頁另夾一張拓片。茶亭第三張長凳下，石柱舊刻「東至圳心，西至社埕」。照片上，陳阿月把一面小鏡子伸進凳底，讓字照在鏡裡。</p><p>錄音帶乙面，陳阿月：「添財，你刻碑那天，我就坐在這幾個字上面等你。你也沒問過我要不要搬。」</p>
           <div id="compare" class="source">
 <h4>缺頁比對　燈櫃背板</h4>
-<p>查甲七封套與乙二巡驗單。哪一號記著舊門的下落？</p>
+<p>封套背面的藍章和拆門的巡驗單，原是同一件。案號為何？</p>
 <select id="archiveNo" aria-label="巡驗單號"><option value="">選取巡驗單</option><option>第六號</option><option>第十七號</option><option>第十三號</option></select>
 <p>再向神前請示社地來歷。現存兩份帳簿能證明什麼？</p>
 <select id="landClaim" aria-label="校勘意見"><option value="">選取校勘意見</option><option>全社同意永賣</option><option>林宅分文未付</option><option>收穀有據，處分權未明</option></select>
@@ -1102,10 +1111,10 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         </div>
 
         <div class="flex-1 overflow-y-auto no-scrollbar space-y-3 pr-0.5">
-          <div id="fPoem" class="text-center py-3 px-2 space-y-1.5 text-lg font-bold tracking-[0.22em] text-[#2b1812] bg-white/50 rounded-xl border border-[#991b1b]/20"></div>
+          <div id="reverseSlip" hidden style="white-space:pre-line;font-size:15px;line-height:1.8;color:#583c32;padding:9px 12px;border-left:2px solid #93392b;background:#9d643012"></div><div id="fPoem" class="text-center py-3 px-2 space-y-1.5 text-lg font-bold tracking-[0.22em] text-[#2b1812] bg-white/50 rounded-xl border border-[#991b1b]/20"></div>
 
           <div>
-            <h4 class="font-bold text-[#991b1b] text-xs mb-1">【白話解籤】</h4>
+            <h4 class="font-bold text-[#991b1b] text-xs mb-1">【本宮解籤 · 吉凶依本宮編註】</h4>
             <p id="fExplain" class="text-xs leading-relaxed text-[#3a2216]"></p>
           </div>
 
@@ -1121,7 +1130,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         </div>
 
         <div class="shrink-0 mt-3 flex gap-2">
-          <span style="align-self:center;color:#805021;font-size:12px">三聖筊已確認</span>
+          <span style="align-self:center;color:#805021;font-size:12px" id="lotSeal">三聖筊已確認</span>
           <button id="okFortuneModalBtn" class="flex-1 py-2.5 rounded-xl bg-[#991b1b] text-[#fcd34d] font-bold text-xs tracking-widest">
             收下籤詩
           </button>
@@ -1175,7 +1184,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         <div id="ledgerList" class="flex-1 overflow-y-auto no-scrollbar space-y-2 text-xs text-[#2b1812]"></div>
         <div class="shrink-0 mt-2 border border-[#b49a78] rounded-lg p-2 text-[11px] text-[#5e3825]">
           <div id="dutyHint" class="leading-relaxed"></div>
-          <button id="dutyHintBtn" class="underline underline-offset-2 mt-1 text-[#8a3426]" type="button">查閱複核備忘</button>
+          
         </div>
 
         <div class="shrink-0 mt-3 pt-2 border-t border-[#991b1b]/20 flex justify-between items-center">
@@ -1279,15 +1288,15 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       modernLamp('甲三','財神燈','吳淑芬','生意興隆','05 月 11 日'),
       modernLamp('甲四','姻緣燈','王志豪','良緣早結','02 月 18 日'),
       modernLamp('甲五','平安燈','林氏合族','家宅平安','01 月 12 日','祖戶按年續登，無須再次繳費。',{
-        clueId:'lamp_lin',clueTitle:'甲五 · 續登原件',clueText:'民國七十四年重修，收林宅燈油銀。收據背面黏著半張舊帳。\n光緒十三年八月十四，補入前付溪上社穀陸袋。原寫「租」，紙起了毛，上面填了個「買」。\n同日，林家女兒奩單下列壽桃一盤、盤花一對。末行「帶去一口」旁有個小小的「退」。\n\n騎縫處半枚印，另一半在甲七文昌燈戶林文裕家書封套。'
+        clueId:'lamp_lin',clueTitle:'甲五 · 續登原件',clueText:'民國七十四年重修，收林宅燈油銀。收據背面黏著半張舊帳。\n光緒十三年八月十四，補入前付溪上社穀陸袋。原寫「租」，紙起了毛，上面填了個「買」。\n同日，林家女兒奩單下列壽桃一盤、盤花一對。末行「帶去一口」旁有個小小的「退」。\n\n騎縫的朱印只剩一個「裕」字。旁邊一行新筆跡：「一月十二日，林家送來兩只封套，一只合家，一只替讀書的孩子求功名。」'
       }),
       modernLamp('甲六','平安燈','李欣怡','出入平安','06 月 02 日'),
       modernLamp('甲七','文昌燈','林文裕','學業有成','01 月 12 日','本年度由家屬代辦。',{
-        clueId:'lamp_young',clueTitle:'甲七 · 續登原件',clueText:'林文裕致母親的信，未寄。「兒已答應讓春桃帶契回社，父親卻說她一出門，兩張契都保不住。昨夜是兒從外頭上的栓。娘，妳叫我守到天亮，沒說她會一直敲。後半夜我把耳朵貼在門上，她也停了。我挪到哪一格，她就在那一格敲。」\n\n〔信封背面，藍色收件章〕乙二・陳添財收　巡驗單第十七號。\n「文裕畫的栓眼和燈櫃上一樣。圖已移夾本人乙二續燈簿，見第十七號。」'
+        clueId:'lamp_young',clueTitle:'甲七 · 續登原件',clueText:'林文裕致母親的信，未寄。「兒已答應讓春桃帶契回社，父親卻說她一出門，兩張契都保不住。昨夜是兒從外頭上的栓。娘，妳叫我守到天亮，沒說她會一直敲。後半夜我把耳朵貼在門上，她也停了。我挪到哪一格，她就在那一格敲。」\n\n封套邊緣的半枚朱印正好缺了末字。背面另蓋一枚藍章，墨水暈去大半，只辨得「陳」「管理戶」和「巡驗第十七號」。\n十一月九日，鉛筆字：「我續財神燈那天，順手把圖夾進自家那本。文裕畫的栓眼，我換燈泡時摸過。」'
       }),
       modernLamp('乙一','平安燈','周秋芬','闔家健康','07 月 18 日'),
       modernLamp('乙二','財神燈','陳添財','諸事順利','11 月 09 日','管理戶，年度例行續登。',{
-        clueId:'lamp_chen',clueTitle:'乙二 · 設備巡驗',clueText:'第十七號巡驗單 · 陳添財（民國113年）：祖戶名籍與門匾落款不合，勿重漆匾底。試木魚：關閉連敲，手敲七響，停兩息。若多一響，查燈號。\n鉛筆補記：拆掉乙七背板才認出來。做燈櫃的師傅省了料，拿林宅拆下的廂門來用。栓眼朝裡。'
+        clueId:'lamp_chen',clueTitle:'乙二 · 設備巡驗',clueText:'第十七號巡驗單 · 陳添財（民國113年）：祖戶名籍與門匾落款不合，勿重漆匾底。木魚校音　手敲｜｜｜｜　｜｜｜。\n機錄八響。換電池再試，仍多一響。連敲時聽不出來，槌子擱下兩息才有。\n\n鉛筆補記：「師傅說，當年做燈櫃省了料，背板用的是林宅後廂門。把那盞不收錢的代燈卸下來，栓眼就露出來了。從我這邊看，栓在裡頭。」'
       }),
       modernLamp('乙三','姻緣燈','蔡佩君','姻緣美滿','08 月 17 日'),
       modernLamp('乙四','文昌燈','江宇辰','考試順利','09 月 02 日'),
@@ -1335,11 +1344,39 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       if (saved) state = { ...createInitialState(), ...JSON.parse(saved) };
     } catch (e) {}
 
+    // V16 saved its marginal annotations as part of each entry.
+    if(!state.v17Text) for(const entry of state.clues){
+      if(['echo','lamp_chuntao','plaque_back','amulet_truth','bwei_consent','name_restored','bwei_depart'].includes(entry.id)){
+        entry.text=entry.text.split('\n\n')[0]
+          .replace('既得其允，請到乙七依原件補登。','原來寫「代登」的地方，墨跡慢慢散開了。')
+          .replace('遠送欄的蓮花金與刈金各備一封，毋須續壽或求福。','她把兩封賀禮推回桌上。');
+        if(entry.id==='echo'){entry.title='校音紀錄 · 第八響';entry.text='比實際敲擊數多了一響。林宅代燈的玻璃，從裡面起了霧。'}
+      }
+    }
+    state.v17Text=true;
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    const ledgerMargins = {"lamp_lin": "頁邊註：奩單與甲七林文裕名下家書的封印可以相合。", "lamp_young": "近代歸檔註：舊信由管理戶陳添財整理；其續燈紀錄另有巡驗備忘。", "lamp_chen": "附記：母親生前受訪，與重修碑文定稿不符。原稿應仍在沿革的附錄，舊燈影本恢復後可一併校勘。", "echo": "乙七尚有一頁未覆核；沿革附錄亦已恢復。", "lamp_chuntao": "供食另有舊例，據說在正殿舊匾夾層。代登與本人名籍不同，請先勿續燈。", "plaque_back": "匾背小字：舊供案有三籤可參，一問供食，二問符字，三問歸途。", "fortune_5": "請對照乙七舊籍所載未領晚食。", "fortune_20": "依供案備物，三拜上香後以平安符繞爐三匝，對讀符背。", "fortune_13": "若問何種紙帛遠送，待名籍復登後再請示。", "amulet_truth": "原件附註：更正前須向當事人請示，得到應允才可在乙七補登。", "bwei_consent": "此番聖筊只為當事人之所願。請依供飯單原名，在乙七更正登記。", "name_restored": "離宮仍須本人應允。歷史沿革的校勘附錄還缺一張巡驗單。若已比對，請在通知匣覆核簽收。", "bwei_depart": "紙帛分上呈與遠送。遠送欄：蓮花金、刈金；不再求福祈壽。"};
+    const ledgerMargins = {
+      lamp_lin:'透光看，印泥下還壓著半個「文」字。',
+      lamp_young:'藍章是原子印，離寫信那年，至少隔了好幾代。',
+      lamp_chen:'舊訪談錄的帶盒上也有他的字。「娘講的那段，碑上沒刻。」',
+      echo:'最後一響比前七響輕得多。有人在另一面用指節敲。',
+      lamp_chuntao:'抄寫人把「病歿」二字擠在日期和工食之間，墨色與「隨嫁」相同。',
+      plaque_back:'三道刻痕，寬窄恰與籤枝相合。',
+      amulet_truth:'名籍塗改，例須本人允筊。親屬不得代認。',
+      bwei_consent:'原代登那一頁，底下多出一行空格。',
+      name_restored:'領名、出門，各有一方筊印。後一格還空著。',
+      bwei_depart:'帳房每年把壽、福兩封留給祖戶。其餘兩封，舊帳上各記一份。'
+    };
+    for(const item of state.clues)if(ledgerMargins[item.id]&&!item.text.includes(ledgerMargins[item.id]))item.text+='\n\n'+ledgerMargins[item.id];
+    for(const src of DEFAULT_LAMPS.filter(x=>x.clueId)){
+      const lamp=state.lamps.find(x=>x.clueId===src.clueId);
+      if(lamp)lamp.clueText=src.clueText;
+      const item=state.clues.find(x=>x.id===src.clueId);
+      if(item)item.text=src.clueText+'\n\n'+ledgerMargins[src.clueId];
+    }
     function recordClue(id, title, text) {
       if(!hasClue('lamp_lin') && id!=='lamp_lin')return;
       if (ledgerMargins[id]) text += '\n\n' + ledgerMargins[id];
@@ -1361,7 +1398,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     // Notices are derived from confirmed records; opening announcements never advances the story.
     const storyNoticeItems = [
       ['lamp_lin','燈籍服務','續登影本已開放覆核','甲列祖戶的舊收據已完成歸檔，其他交叉索引可依簿記查閱。'],
-      ['echo','燈籍服務','乙列影本同步完成','乙七續登原件及沿革校勘附錄已開放閱覽。'],
+      ['echo','燈籍服務','乙列影本同步完成','代登戶缺頁已補掃，重修碑文另附口述稿。'],
       ['amulet_truth','光緒十三年八月十三日　亥時','名籍更正待確認','後廂門禁紀錄：尚有一名未領回原件。更正申請請由本人確認。'],
       ['name_restored','光緒十三年八月十四日　子時','代登事項已撤銷','乙七已恢復原名。林宅送來的續登申請尚未撤回。'],
       ['carbon','檔案室 · 第十七號','掃描完成，待核簽收','灶下簿載「領穀人一，餘五戶未到」。背面有一張新印的表，已填入「全戶同意」。簽收欄印著「已閱即同意」。頁尾顯示你已讀過這封通知。'],
@@ -1394,7 +1431,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
           edit.textContent=hasClue('witness')?'已附異議 · 只證本人到場':'覆核「全戶同意」';
           edit.disabled=hasClue('witness');
           edit.onclick=()=>{
-            if(!hasClue('name_restored')||!hasClue('bwei_responsibility')){edit.textContent='先請示林家小姐的責任，並完成乙七補登，再回此覆核。';return}
+            if(!hasClue('name_restored')||!hasClue('bwei_responsibility')){edit.textContent='退件。原名未核，或卷內「獨責小姐」一問尚無筊記。';return}
             const choices=document.createElement('div');
             for(const label of ['照原表，替六戶一併簽收','只證本人到場，保留其餘五戶空欄']){
               const btn=document.createElement('button');btn.textContent=label;btn.className='mailLink';
@@ -1441,7 +1478,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       }
       recordClue('plaque_back','牌匾夾層 · 舊供案款','舊匾夾層：丁亥仲秋，林宅後廂。舊供款「一盞一盤，勿加喜席」。符式背款「三匝還舊字」。紙帛簿分列上呈、遠送兩欄；後者不得代領。匾底另刻「供食、符字、歸途，分三事求籤」。');
       applySubtleAtmosphere();
-      showToast(hasClue('lamp_chuntao')?'匾背有三事待求籤，詳見簿記。':'匾背的供案，還須與乙七舊籍合讀。');
+      showToast(hasClue('lamp_chuntao')?'匾背有三事待求籤，詳見簿記。':'供案上只記器皿。飯食另記在未領人的名下。');
     }
     document.getElementById('plaqueBox').addEventListener('click',inspectPlaque);
     document.getElementById('plaqueBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectPlaque();}});
@@ -1487,7 +1524,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       document.getElementById('bweiCountYin').textContent = state.bweiYin;
       document.getElementById('jossTotalCount').textContent = state.jossCount;
       document.getElementById('muyuCount').textContent = state.muyuCount;
-      if(hasClue('echo'))document.getElementById('muyuEcho').textContent='校音紀錄：多收一響／乙七燈後';
+      if(hasClue('echo'))document.getElementById('muyuEcho').textContent='校音紀錄：多收一響／乙列代燈背板';
       document.getElementById('lampTotalLabel').textContent = state.lamps.length;
 
       const jb = state.jossLog || {};
@@ -1852,7 +1889,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         } else {
           stepText.textContent = isExactTruthOfferings() && hasClue('plaque_back') ? '符背有未乾的墨，卻無法辨識。' : '過爐三圈。符面如常。';
           addMerit(10, 2);
-          showToast(hasClue('plaque_back') ? (isExactTruthOfferings()?'尚缺對照：'+currentDutyHint()[2]+'':'舊供案說一盞一盤，喜席之物不合舊例。') : '平安符過爐完成。');
+          showToast(hasClue('plaque_back') ? (isExactTruthOfferings()?'尚缺對照：'+currentDutyHint()[1]+'':'舊供案說一盞一盤，喜席之物不合舊例。') : '平安符過爐完成。');
         }
         isOrbiting = false;lockAltar(false);
       }, 3600);
@@ -1925,8 +1962,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       {id:'land',needs:['stone'],q:'這塊地從來都是林家的嗎？',result:'xiao',reply:'兩平。舊帳裡的六袋穀，借據說是三年地租，林家說是地價。茶亭長凳下的界址，兩邊都沒有抄進契裡。'},
       {id:'responsibility',needs:['amulet_truth'],q:'春桃的死，只能歸責於林家小姐嗎？',result:'xiao',reply:'兩平。信上說林文裕上栓。拆門的木匠卻收了兩筆錢。一筆開栓，一筆拆下窗外新釘的木條。後一筆由誰付的，紙上剪了個方孔。'},
       {id:'stay',needs:['amulet_truth'],q:'春桃願意繼續以代登姓名受供奉嗎？',result:'yin',reply:'兩凸。她未曾允許他人代領；先請示本人是否願意復名。'},
-      {id:'consent',needs:['amulet_truth'],q:'春桃願意取回自己的姓名嗎？',result:'sheng',reply:'一平一凸。既得其允，請到乙七依原件補登。'},
-      {id:'depart',needs:['name_restored','fortune_13'],q:'春桃願意離開此地嗎？',result:'sheng',reply:'一平一凸。遠送欄的蓮花金與刈金各備一封，毋須續壽或求福。'}
+      {id:'consent',needs:['amulet_truth'],q:'春桃願意取回自己的姓名嗎？',result:'sheng',reply:'一平一凸。原來寫「代登」的地方，墨跡慢慢散開了。'},
+      {id:'depart',needs:['name_restored','fortune_13'],q:'春桃願意離開此地嗎？',result:'sheng',reply:'一平一凸。她把賀壽祈福的兩封推回桌上。餘下兩封，一封水上開花，一封割斷舊契。'}
     ];
     function availableCaseQuestions(){return caseQuestions.filter(q=>hasAll(q.needs));}
     let lastQuestionSignature='';
@@ -2010,7 +2047,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       showToast('已重置連續聖筊');
     });
 
-    // 首二十四籤：參考傳統六十甲子籤；吉凶及五項個別解釋為本作編校。
+    // 六十首：參考傳統六十甲子籤；吉凶及五項個別解釋為本作編校。
     const FORTUNES = [
       { n: '第一籤', gz: '甲子籤', lvl: '上上籤', poem: ['日出便見風雲散', '光明清淨照世間', '一向前途通大道', '萬事清吉保平安'], exp: '陰霾消散，行事漸順。已有計畫者可乘時而進，仍須務實。', c: '宜進取', l: '障礙漸消', w: '正財可求', h: '日常調養', s: '努力可成' },
       { n: '第二籤', gz: '甲寅籤', lvl: '中吉籤', poem: ['於今此景正當時', '看看欲吐百花魁', '若能遇得春色到', '一灑清吉脫塵埃'], exp: '花將開而未全開，事有成望，仍待適當時機。', c: '暫待時機', l: '緣分漸成', w: '先守後進', h: '留心作息', s: '持續準備' },
@@ -2035,14 +2072,51 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       { n: '第二十一籤', gz: '丁巳籤', lvl: '上上籤', poem: ['十方佛法有靈通', '大難禍患不相同', '紅日當空常照耀', '還有貴人到家堂'], exp: '紅日照耀，困局可望有人援助，所問之事漸呈吉象。', c: '貴人相助', l: '和合有望', w: '正財可求', h: '平日保養', s: '努力有成' },
       { n: '第二十二籤', gz: '丁未籤', lvl: '上吉籤', poem: ['太公家業八十成', '月出光輝四海明', '命內自然逢大吉', '茅屋中間百事亨'], exp: '太公晚成，歲月積累終有成果；雖出身平凡，仍可得其時。', c: '耐心經營', l: '宜長久相處', w: '積少成多', h: '規律生活', s: '持續精進' },
       { n: '第二十三籤', gz: '丁酉籤', lvl: '下籤', poem: ['欲去長江水闊茫', '前途未遂運未通', '如今絲綸常在手', '只恐魚水不相逢'], exp: '江闊而運未通，雖有釣具在手，魚水未必相逢。宜準備，暫勿急於求成。', c: '時機未到', l: '相遇未定', w: '不宜冒險', h: '宜照顧身體', s: '先練實力' },
-      { n: '第二十四籤', gz: '丁亥籤', lvl: '上上籤', poem: ['月出光輝四海明', '前途祿位見太平', '浮雲掃退終無事', '可保禍患不臨身'], exp: '月明雲散，原有障礙可逐步解除，前程轉順。', c: '進取可期', l: '誤解消散', w: '穩中得利', h: '日常調養', s: '有望進步' }
+      { n: '第二十四籤', gz: '丁亥籤', lvl: '上上籤', poem: ['月出光輝四海明', '前途祿位見太平', '浮雲掃退終無事', '可保禍患不臨身'], exp: '月明雲散，原有障礙可逐步解除，前程轉順。', c: '進取可期', l: '誤解消散', w: '穩中得利', h: '日常調養', s: '有望進步' },
+{"n": "第二十五籤", "gz": "戊子籤", "lvl": "中平籤", "poem": ["總是前途莫心勞", "求神問聖枉是多", "但看雞犬日過後", "不須作福事如何"], "exp": "消息未到，日日追問只添心事。且等約定的日子過了再議。", "c": "待回音", "l": "留餘地", "w": "緩支出", "h": "少掛心", "s": "按期溫習"},
+{"n": "第二十六籤", "gz": "戊寅籤", "lvl": "上吉籤", "poem": ["選出牡丹第一枝", "勸君折取莫遲疑", "世間若問相知處", "萬事逢春正及時"], "exp": "牡丹初綻，眼前已有合意的一枝。選定便好，莫等花期過去。", "c": "宜定案", "l": "宜表意", "w": "量力取", "h": "惜精神", "s": "擇一專攻"},
+{"n": "第二十七籤", "gz": "戊辰籤", "lvl": "上吉籤", "poem": ["君爾寬心且自由", "門庭清吉家無憂", "財寶自然終吉利", "凡事無傷不用求"], "exp": "家中無事，手邊也有餘裕。尋常日子過得安穩，便是此籤的福。", "c": "守成", "l": "家和", "w": "有餘", "h": "作息如常", "s": "循序漸進"},
+{"n": "第二十八籤", "gz": "戊午籤", "lvl": "下籤", "poem": ["於今莫作此當時", "虎落平陽被犬欺", "世間凡事何難定", "千山萬水也遲疑"], "exp": "虎離山林，長處無從施展。到了生地方，先認清立足之處。", "c": "暫緩轉任", "l": "勿逞強", "w": "防耗損", "h": "量力而行", "s": "補根基"},
+{"n": "第二十九籤", "gz": "戊申籤", "lvl": "中平籤", "poem": ["枯木可惜未逢春", "如今反在暗中藏", "寬心且守風霜退", "還君依舊作乾坤"], "exp": "霜重時樹枝如枯，根還在土裡。把舊本領留住，待天暖再試。", "c": "候時", "l": "勿催", "w": "留本", "h": "宜休養", "s": "重拾舊課"},
+{"n": "第三十籤", "gz": "戊戌籤", "lvl": "中下籤", "poem": ["漸漸看此月中和", "過後須防未得高", "改變顏色前途去", "凡事必定見重勞"], "exp": "月色才和，改道又要重走一程。眼前稍有起色，先別忙著換方向。", "c": "少變動", "l": "忌反覆", "w": "省重費", "h": "勿過勞", "s": "查漏補缺"},
+{"n": "第三十一籤", "gz": "己丑籤", "lvl": "上上籤", "poem": ["綠柳蒼蒼正當時", "任君此去作乾坤", "花果結實無殘謝", "福祿自有慶家門"], "exp": "柳枝正綠，花果俱全。先前做的工夫已有收穫，可以放手去做。", "c": "可開展", "l": "相投", "w": "有收成", "h": "動靜相宜", "s": "學有所成"},
+{"n": "第三十二籤", "gz": "己卯籤", "lvl": "下下籤", "poem": ["龍虎相交在門前", "此事必定兩相連", "黃金忽然變成鐵", "何用作福問神仙"], "exp": "龍虎在門前相爭，原有的好處也會折損。兩邊的利害須一起算。", "c": "避爭端", "l": "忌鬥氣", "w": "慎合資", "h": "留意壓力", "s": "勿較短長"},
+{"n": "第三十三籤", "gz": "己巳籤", "lvl": "中吉籤", "poem": ["欲去長江水闊茫", "行舟把定未遭風", "戶內用心再作福", "看看魚水得相逢"], "exp": "江面雖寬，船還握在自己手裡。把家中掛念的事安頓好，再出發。", "c": "穩中求進", "l": "可相逢", "w": "宜有備", "h": "先安頓", "s": "穩紮穩打"},
+{"n": "第三十四籤", "gz": "己未籤", "lvl": "上吉籤", "poem": ["危險高山行過盡", "莫嫌此路有重重", "若見蘭桂漸漸發", "長蛇反轉變成龍"], "exp": "最險的山路已過。蘭桂新芽還小，往後才見這一路的功夫。", "c": "漸入佳境", "l": "漸開", "w": "有後利", "h": "漸調養", "s": "後勁足"},
+{"n": "第三十五籤", "gz": "己酉籤", "lvl": "中吉籤", "poem": ["此事何須用心機", "前途變怪自然知", "看看此去得和合", "漸漸脫出見太平"], "exp": "少費心試探，事情自會露出原委。彼此說開了，風波便漸漸平息。", "c": "宜協商", "l": "可言和", "w": "帳宜清", "h": "放寬心", "s": "求甚解"},
+{"n": "第三十六籤", "gz": "己亥籤", "lvl": "上上籤", "poem": ["福如東海壽如山", "君爾何須嘆苦難", "命內自然逢大吉", "祈保分明自平安"], "exp": "海深山高，眼前一段苦處尚不足以抵盡多年積福。宜珍惜舊有的扶持。", "c": "根基穩", "l": "宜珍惜", "w": "有積蓄", "h": "重保養", "s": "有師助"},
+{"n": "第三十七籤", "gz": "庚子籤", "lvl": "上吉籤", "poem": ["運逢得意身顯變", "君爾身中皆有益", "一向前途無難事", "決意之中保清吉"], "exp": "時運已轉，眼前的路也寬了。主意定下來，才接得住這番好意。", "c": "宜決斷", "l": "明心意", "w": "有進益", "h": "持之以恆", "s": "可應試"},
+{"n": "第三十八籤", "gz": "庚寅籤", "lvl": "上吉籤", "poem": ["名顯有意在中央", "不須祈禱心自安", "看看早晚日過後", "即時得意在其間"], "exp": "名字已在榜上，揭曉尚待時日。若已盡力，且安心候信。", "c": "待佳音", "l": "漸明", "w": "可望", "h": "宜安眠", "s": "靜候放榜"},
+{"n": "第三十九籤", "gz": "庚辰籤", "lvl": "中吉籤", "poem": ["意中若問神仙路", "勸爾且退望高樓", "寬心且守寬心坐", "必然遇得貴人扶"], "exp": "近看無路，退到高處才看得清。留些時日，會有人從旁指點。", "c": "請益長者", "l": "緩議", "w": "待援", "h": "宜歇息", "s": "問師友"},
+{"n": "第四十籤", "gz": "庚午籤", "lvl": "上上籤", "poem": ["平生富貴成祿位", "君家門戶定光輝", "此中必定無損失", "夫妻百歲喜相隨"], "exp": "家門有光，最可貴的是有人長久相伴。家中大事宜與伴侶商量。", "c": "地位穩", "l": "宜偕老", "w": "守家業", "h": "重起居", "s": "穩進"},
+{"n": "第四十一籤", "gz": "庚申籤", "lvl": "中吉籤", "poem": ["今行到此實難推", "歌歌暢飲自徘徊", "雞犬相聞消息近", "婚姻夙世結成雙"], "exp": "雞犬聲已可聞，來人就在近處。事情拖了多時，兩邊終有見面的機會。", "c": "消息近", "l": "緣漸合", "w": "俟交割", "h": "節飲食", "s": "待通知"},
+{"n": "第四十二籤", "gz": "庚戌籤", "lvl": "下下籤", "poem": ["一重江水一重山", "誰知此去路又難", "任他改求終不過", "是非終久未得安"], "exp": "過了一重山水還有一重。若爭端未平，另走一條路也難清靜。", "c": "宜暫停", "l": "息爭", "w": "防破費", "h": "免奔波", "s": "另訂進度"},
+{"n": "第四十三籤", "gz": "辛丑籤", "lvl": "中平籤", "poem": ["一年作事急如飛", "君爾寬心莫遲疑", "貴人還在千里外", "音信月中漸漸知"], "exp": "自己急著趕路，能作主的人卻遠在千里。信有來回，宜留足時日。", "c": "等遠信", "l": "勿催促", "w": "款稍遲", "h": "調作息", "s": "耐心等候"},
+{"n": "第四十四籤", "gz": "辛卯籤", "lvl": "中吉籤", "poem": ["客到前途多得利", "君爾何故兩相疑", "雖是中間逢進退", "月出光輝得運時"], "exp": "有客帶來轉機。途中雖有進退，待話說明，彼此的疑心便可放下。", "c": "利合作", "l": "宜釋疑", "w": "客來有利", "h": "減思慮", "s": "同儕互助"},
+{"n": "第四十五籤", "gz": "辛巳籤", "lvl": "上吉籤", "poem": ["花開今已結成果", "富貴榮華終到老", "君子小人相會合", "萬事清吉莫煩惱"], "exp": "花已坐果，往來的人卻更雜了。收成好時，待人仍要有分寸。", "c": "成果可見", "l": "可定", "w": "有所積", "h": "日常調養", "s": "得成果"},
+{"n": "第四十六籤", "gz": "辛未籤", "lvl": "上上籤", "poem": ["功名得意與君顯", "前途富貴喜安然", "若遇一輪明月照", "十五團圓光滿天"], "exp": "一輪月到望日才圓。前頭分散的好消息，如今可以合在一處看。", "c": "可顯名", "l": "利團聚", "w": "有盈餘", "h": "宜有節", "s": "榜上有望"},
+{"n": "第四十七籤", "gz": "辛酉籤", "lvl": "中吉籤", "poem": ["君爾何須問聖跡", "自己心中皆有益", "於今且看月中旬", "凶事脫出化成吉"], "exp": "心裡已有眉目，給自己半個月的餘地。待情勢轉緩，再作定奪。", "c": "複核舊案", "l": "漸和", "w": "緩轉", "h": "稍休息", "s": "自省有益"},
+{"n": "第四十八籤", "gz": "辛亥籤", "lvl": "中下籤", "poem": ["陽世作事未和同", "雲遮月色正朦朧", "心中意欲前途去", "只恐命內運未通"], "exp": "人意未合如雲掩月。出發前先問同行的人，是否也願走這條路。", "c": "先求共識", "l": "待溝通", "w": "暫緩", "h": "安心靜養", "s": "勿貪快"},
+{"n": "第四十九籤", "gz": "壬子籤", "lvl": "中平籤", "poem": ["言語雖多不可從", "風雲靜處未行龍", "暗中終得明消息", "君爾何須問重重"], "exp": "傳言多，真消息還在路上。留意私下送來的回音，毋須四處打聽。", "c": "核實為先", "l": "勿聽閒話", "w": "查明帳目", "h": "少憂慮", "s": "讀原文"},
+{"n": "第五十籤", "gz": "壬寅籤", "lvl": "上吉籤", "poem": ["佛前發誓無異心", "且看前途得好音", "此物原來本是鐵", "也能變化得成金"], "exp": "鐵要受得住火候。當初許下的話，往後天天做得到，才見成色。", "c": "守約", "l": "重承諾", "w": "積少成多", "h": "重規律", "s": "可精進"},
+{"n": "第五十一籤", "gz": "壬辰籤", "lvl": "中平籤", "poem": ["東西南北不堪行", "前途此事正可當", "勸君把定莫煩惱", "家門自有保安康"], "exp": "四方皆不利遠行，家門內倒有一件做得來的事。且從近處著手。", "c": "宜就近", "l": "重家人", "w": "守本地", "h": "少奔波", "s": "先易後難"},
+{"n": "第五十二籤", "gz": "壬午籤", "lvl": "上吉籤", "poem": ["功名事業本由天", "不須掛念意懸懸", "若問中間遲與速", "風雲際會在眼前"], "exp": "久候的際遇已近。與其再算早晚，不如先將要用的東西備齊。", "c": "良機近", "l": "趁時", "w": "可得", "h": "宜養精", "s": "備考有利"},
+{"n": "第五十三籤", "gz": "壬申籤", "lvl": "上上籤", "poem": ["看君來問心中事", "積善之家慶有餘", "運亨財子雙雙至", "指日喜氣溢門閭"], "exp": "家中多年積下的人情，如今接連有回報。喜事臨門，也記得照應旁人。", "c": "多助", "l": "有喜", "w": "有餘裕", "h": "暢心", "s": "分享所學"},
+{"n": "第五十四籤", "gz": "壬戌籤", "lvl": "中吉籤", "poem": ["孤燈寂寂夜沉沉", "萬事清吉萬事成", "若逢陰中有善果", "燒得好香達神明"], "exp": "夜深只有一盞燈。平日做過而無人知道的好事，也會在遠處有回音。", "c": "默耕", "l": "重真心", "w": "穩取", "h": "早些歇息", "s": "利獨習"},
+{"n": "第五十五籤", "gz": "癸丑籤", "lvl": "下籤", "poem": ["須知進退總虛言", "看看發暗未必全", "珠玉深藏還未變", "心中但得枉徒然"], "exp": "珠玉尚藏在暗處，旁人說得再好也無從驗看。未見實物，勿輕許諾。", "c": "暫勿定案", "l": "勿空許", "w": "慎預付", "h": "勿耗神", "s": "重實作"},
+{"n": "第五十六籤", "gz": "癸卯籤", "lvl": "中下籤", "poem": ["病中若得苦心勞", "到底完全總未遭", "去後不須回頭問", "心中事務盡消磨"], "exp": "心力已耗去不少。過去的事暫且擱下，先把眼前的日子安頓好。", "c": "宜減負", "l": "放下舊事", "w": "減開銷", "h": "宜休養", "s": "分段讀"},
+{"n": "第五十七籤", "gz": "癸巳籤", "lvl": "上吉籤", "poem": ["勸君把定心莫虛", "前途清吉得運時", "到底中間無大事", "又遇神仙守安居"], "exp": "行至半途難免起疑，回看一路並無大礙。把心定下，照原計畫走。", "c": "安守", "l": "可信", "w": "守穩", "h": "規律起居", "s": "宜專心"},
+{"n": "第五十八籤", "gz": "癸未籤", "lvl": "下籤", "poem": ["蛇身意欲變成龍", "只恐命內運未通", "久病且作寬心坐", "言語雖多不可從"], "exp": "蛇欲化龍，時候還早。旁人催得急，也得看自己有幾分力氣。", "c": "不宜躁進", "l": "勿強求", "w": "忌冒進", "h": "量力", "s": "先打底"},
+{"n": "第五十九籤", "gz": "癸酉籤", "lvl": "上吉籤", "poem": ["有心作福莫遲疑", "求名清吉正當時", "此事必能成會合", "財寶自然喜相隨"], "exp": "趁還有心有力，把答應人的好事辦了。人手齊聚，所求便有著落。", "c": "宜行動", "l": "易相合", "w": "有進帳", "h": "動靜有度", "s": "利求名"},
+{"n": "第六十籤", "gz": "癸亥籤", "lvl": "中平籤", "poem": ["月出光輝本清吉", "浮雲總是蔽蔭色", "戶內用心再作福", "當官分理便有益"], "exp": "月本明亮，雲來暫遮。家事先理順，有爭議的地方，把憑據攤開說清。", "c": "宜明責", "l": "釋誤會", "w": "核帳", "h": "勿鬱結", "s": "辨明疑義"}
     ];
-    const ALTERED_FORTUNES = {
-      4: { n: '第五籤', gz: '甲申籤', lvl: '中吉籤', poem: ['朱門設席慶新堂','一盞無紋置舊窗','桃花酒饌非常飯','一盤未領待人嘗'], exp: '所求之事宜依舊例，不宜另置盛席。凡物有主人，不可因貴重而越其分。', c: '守舊案', l: '莫強合', w: '不宜增置', h: '清淡為佳', s: '查原件', clueId: 'fortune_5', clueTitle: '第五籤 · 一盞一盤', clueText: '「一盞無紋置舊窗，桃花酒饌非常飯，一盤未領待人嘗。」解籤：依舊例，不宜另置盛席。' },
-      12: { n: '第十三籤', gz: '丙子籤', lvl: '上吉籤', poem: ['賀帖留門莫續年','渡水花開不在筵','利刃割開舊牽絆','行人須向本名簽'], exp: '送客與留客之禮本不同。賀歲求福者有其所歸，遠行者另有兩封。故名未正，不可代人簽領。', c: '終止舊約', l: '放行', w: '各歸其戶', h: '宜遠行', s: '正名', clueId: 'fortune_13', clueTitle: '第十三籤 · 送客帖', clueText: '「賀帖留門莫續年，渡水花開不在筵，利刃割開舊牽絆，行人須向本名簽。」遠行者另有兩封；故名未正，不可代簽。' },
-      19: { n: '第二十籤', gz: '丁卯籤', lvl: '中平籤', poem: ['印面紅光人人見','背心藏字未曾乾','三回舊路煙相認','紙薄方知前後欄'], exp: '事有表裡，往復其處自見端倪。欲讀舊字，先知舊物從何而來。切勿更換原件。', c: '覆核', l: '各有姓名', w: '莫代領', h: '不宜遲疑', s: '前後相照', clueId: 'fortune_20', clueTitle: '第二十籤 · 前後欄', clueText: '「印面紅光人人見，背心藏字未曾乾，三回舊路煙相認。」解籤：先知舊物從何而來，勿換原件。' }
-    };
-
+    const slips=[
+      [4,'一盞一盤','娘說喜席剩下的給我。我把桃、花和酒都拿回去了。灶下替我留的那一份，帳上還寫著未領。'],
+      [19,'前後欄','小姐把平安符縫在我袖裡。香點過了，她牽我的手繞爐三匝。正面是她的名字，背面才是我的。'],
+      [12,'送客帖','阿姊，渡口備兩封就好。一封折成水裡的花，一封借它的刀，把身契刈開。賀歲的留在林家，別再替我添一年。']
+    ].map(([index,title,text])=>({...FORTUNES[index],clueId:'fortune_'+(index+1),clueTitle:FORTUNES[index].n+' · '+title,clueText:'〔籤背透出的字〕'+text}));
+    function nextSlip(){return hasAll(['plaque_back','lamp_chuntao'])&&slips.find(f=>!hasClue(f.clueId))}
+    for(const f of slips){const item=state.clues.find(x=>x.id===f.clueId);if(item)item.text=f.clueText}
     let pendingFortune = null;
     let drawing = false;
     const tubeSvg = document.getElementById('tubeSvg');
@@ -2053,7 +2127,15 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     const fortuneModal = document.getElementById('fortuneModal');
     const modalBweiResult = document.getElementById('modalBweiResult');
 
-    function openFortuneModal(f) {
+    const lotIndex=document.getElementById('lotIndex');
+    FORTUNES.forEach((f,i)=>lotIndex.add(new Option(f.n+'　'+f.gz.slice(0,2),i)));
+    lotIndex.onchange=()=>{if(lotIndex.value==='')return;openFortuneModal(FORTUNES[Number(lotIndex.value)],true);lotIndex.value=''};
+    function openFortuneModal(f,lookup=false) {
+      document.getElementById('lotSeal').textContent=lookup?'籤詩查閱':'三聖筊已確認';
+      document.getElementById('okFortuneModalBtn').textContent=lookup?'闔上籤本':'收下籤詩';
+      const back=document.getElementById('reverseSlip');
+      back.hidden=lookup||!f.clueId;back.textContent=back.hidden?'':f.clueText;
+      back.parentElement.scrollTop=0;
       document.getElementById('fNum').textContent = f.n;
       document.getElementById('fGanzhi').textContent = f.gz;
       document.getElementById('fLevel').textContent = f.lvl;
@@ -2068,7 +2150,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       modalBweiResult.classList.add('hidden');
       fortuneModal.classList.remove('hidden');
 
-      if (f.clueId) {
+      if (!lookup && f.clueId) {
         recordClue(f.clueId, f.clueTitle, f.clueText);
       }
     }
@@ -2080,7 +2162,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     const lotPair=[document.getElementById('lotL'),document.getElementById('lotR')];
     let permit=false, seals=0;
     function lotUI(){
-      lotButton.disabled=drawing;
+      lotButton.disabled=drawing;lotIndex.disabled=drawing;
       lotButton.textContent=drawing?'請稍候…':pendingFortune?'擲筊驗籤　'+(seals+1)+' / 3':permit?'搖籤筒求籤':'擲筊請示求籤';
       progress.textContent=pendingFortune?pendingFortune.n+'　驗籤　'+'● '.repeat(seals)+'○ '.repeat(3-seals):permit?'已得聖筊　·　可抽一籤':'請示求籤　／　抽籤　／　連續三聖筊';
     }
@@ -2095,25 +2177,24 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       });
       setTimeout(()=>{
         if(state.endingReached)return;
-        const story=hasAll(['plaque_back','lamp_chuntao'])&&!hasAll(ritualIds);
-        // During the archival sequence, two refused rounds lead to a scripted answer.
-        const ok=(story&&(state.refusals||0)>=2)||Math.random()<(story ? .87 : .64);
+        const story=pendingFortune?!!pendingFortune.clueId:!!nextSlip();
+        const ok=story||Math.random()<.64;
         const a=Math.random()<.5?'yang':'yin', b=ok?(a==='yin'?'yang':'yin'):a;
         lotPair[0].innerHTML=getBweiSVG(a);lotPair[1].innerHTML=getBweiSVG(b);
         drawing=false;
         if(!ok){
           const outcome=a==='yang'?'笑筊':'陰筊';
-          if(story)state.refusals=(state.refusals||0)+1;
+          
           fortuneStepHint.textContent=outcome+(pendingFortune?' · '+pendingFortune.n+'已退回，請重新請示求籤。':' · 尚未允籤，請整理所問再請示。');
           pendingFortune=null;permit=false;seals=0;
           drawnStickVisual.classList.add('hidden');saveState();
         }else if(!pendingFortune){
           permit=true;fortuneStepHint.textContent='聖筊 · 准予求籤。請搖籤筒，驗籤另計。';
         }else if(++seals===3){
-          const f=pendingFortune;pendingFortune=null;permit=false;seals=0;state.refusals=0;
+          const f=pendingFortune;pendingFortune=null;permit=false;seals=0;
           drawnStickVisual.classList.add('hidden');fortuneStepHint.textContent=f.n+'連得三聖筊，已收籤。';
           addMerit(5,2);receipt('lot',f.n+' · 三聖筊',f.poem.join('，')+'。');openFortuneModal(f);
-        }else fortuneStepHint.textContent='聖筊 · 尚須連得'+(3-seals)+'次。若未得聖筊，此籤即退回。';
+        }else fortuneStepHint.textContent='聖筊 · 尚須連得'+(3-seals)+'次。';
         lotUI();
       },850);
     }
@@ -2124,11 +2205,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       fortuneStepHint.textContent='搖籤中…';
       setTimeout(()=>{
         if(state.endingReached)return;
-        const missing=[[4,'fortune_5'],[19,'fortune_20'],[12,'fortune_13']].find(([,key])=>!hasClue(key));
-        const old=hasAll(['plaque_back','lamp_chuntao'])&&missing;
-        const idx=old?missing[0]:Math.floor(Math.random()*FORTUNES.length);
-        pendingFortune=old?ALTERED_FORTUNES[idx]:FORTUNES[idx];
-        stickNumberText.textContent='第'+(idx+1)+'籤';
+        pendingFortune=nextSlip()||FORTUNES[Math.floor(Math.random()*FORTUNES.length)];
+        stickNumberText.textContent='第'+(FORTUNES.findIndex(x=>x.n===pendingFortune.n)+1)+'籤';
         drawnStickVisual.classList.remove('hidden','stick-pop');void drawnStickVisual.offsetWidth;drawnStickVisual.classList.add('stick-pop');
         state.drawCount++;saveState();drawing=false;seals=0;
         fortuneStepHint.textContent='抽得'+pendingFortune.n+'。須為此籤連得三聖筊。';lotUI();
@@ -2240,7 +2318,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 
       if (state.sincerity <= 10 || state.tabooStrikes >= 5) { triggerEnding('bad'); return; }
       if(hasClue('lamp_lin') && !hasShouOrFu && (hasLotus||hasYi) && !(state.amuletRevealed && state.nameRestored && hasClue('fortune_13') && hasClue('bwei_depart') && hasLotus && hasYi)){
-        if(!confirm('遠送尚未備齊，請先查看簿記的複核備忘。仍要結束本次值守嗎？')) return;
+        if(!confirm('遠送尚未備齊，請先查看簿記的頁邊小字。仍要結束本次值守嗎？')) return;
       }
       if (state.amuletRevealed && state.nameRestored && hasClue('fortune_13') && hasClue('bwei_depart') && hasLotus && hasYi && !hasShouOrFu) {
         triggerEnding('true');
@@ -2264,8 +2342,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         playMuyuSound(-65);
         document.getElementById('muyuStage').classList.add('echo-pulse');
         setTimeout(()=>document.getElementById('muyuStage').classList.remove('echo-pulse'),1300);
-        document.getElementById('muyuEcho').textContent='校音紀錄：多收一響／乙七燈後';
-        recordClue('echo','校音紀錄 · 乙七','一巡停手後，收音比實際敲擊數多了一響。收音位置在乙七燈後；原登記影本及歷史沿革附錄已恢復。');
+        document.getElementById('muyuEcho').textContent='校音紀錄：多收一響／乙列代燈背板';
+        recordClue('echo','校音紀錄 · 第八響','一巡停手後，收音比實際敲擊數多了一響。聲音從乙列背板傳來。林宅那盞代燈的玻璃，從裡面起了霧。');
         renderLampWall();
       },1300);
     }
@@ -2349,16 +2427,9 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         recordClue(l.clueId,l.clueTitle,l.clueText);
         updateStatsUI();
       }
-      if(l.clueId==='lamp_chen'&&!hasClue('lamp_young')){el.textContent='此戶的巡驗單夾在別戶來函內。請先查閱甲七文昌燈的信封背面。';return;}
+      if(l.clueId==='lamp_chen'&&!hasClue('lamp_young')){el.textContent='管理戶附件另存。原收件章隨林宅家書入卷，未見來件，暫不併檔。';return;}
       if(l.isOld && !hasClue('echo')){el.textContent='本期沿用上年度登記。早期影本尚未同步。';return;}
       el.textContent=l.clueId ? l.clueText : '上期已結清。本期續登資料與現行登記一致。';
-      if(l.clueId==='lamp_young'||l.clueId==='lamp_lin'){
-        const jump=document.createElement('button');jump.className='mailLink';
-        const slot=l.clueId==='lamp_young'?'乙二':'甲七';
-        jump.textContent=slot==='乙二'?'循收件章查看乙二 · 陳添財　›':'比對甲七 · 林文裕的封套　›';
-        jump.onclick=()=>{openLampDetail(state.lamps.find(x=>x.slot===slot));btn.click()};
-        el.append(jump);
-      }
       if(l.clueId){
         if(l.clueId==='lamp_chen' && !hasClue('lamp_chen'))state.echoBase=state.muyuCount;
         recordClue(l.clueId,l.clueTitle,l.clueText);
@@ -2434,52 +2505,26 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     // =========================================================
     const ledgerModal = document.getElementById('ledgerModal');
     function currentDutyHint(){
-      const stages = [
-        ['lamp_lin','本期抽查祖戶。','進入平安燈，查閱甲五林氏合族的續燈紀錄。'],
-        ['lamp_young','婚事項下另有一封信。','查閱甲七林文裕的續燈紀錄。'],
-        ['lamp_chen','舊信的整理人有留備忘。','查閱乙二陳添財的續燈紀錄。'],
-        ['echo','巡驗有聲，停下方知有無回聲。','查閱陳添財紀錄後，敲木魚至少七次，停手約兩秒。'],
-        ['lamp_chuntao','第八聲來自另一盞燈。','查閱乙七林宅代登的續燈紀錄。'],
-        ['plaque_back','供案舊例藏在舊漆下。','到大殿點擊「靈佑宮」牌匾。'],
-        ['fortune_5','舊例問供食。','在求取靈籤展開第五籤。'],
-        ['fortune_20','舊例問符字。','重新請筊、抽籤，再連得三聖筊，展開第二十籤。'],
-        ['fortune_13','舊例問歸途。','重新請筊、抽籤，再連得三聖筊，展開第十三籤。'],
-        ['amulet_truth','她未領的晚食仍無人取走。','只留清茶與素果，按「上香祈福」，禮成再按「平安符過爐」。'],
-        ['bwei_consent','原件不可代簽，須先請示本人。','到擲筊請示，選擇「春桃願意取回自己的姓名嗎？」並擲筊。'],
-        ['name_restored','原籍缺了她本人的名字。','到乙七輸入「春桃」，按補登。'],
-        ['bwei_depart','名字歸還之後，離去也須本人首肯。','到擲筊請示，選擇「春桃願意離開此地嗎？」並擲筊。']
-      ];
-      const first=stages.find(([id])=>id!=='amulet_truth' && id!=='name_restored' ? !hasClue(id) : id==='amulet_truth'?!state.amuletRevealed:!state.nameRestored);
-      if(first)return first;
-      return ['finish','遠送欄已備，留與去之禮有別。','只燒蓮花金與刈金各至少一疊，再按化金完成。如要核對簽收人，化金前先查歷史沿革的碑文校勘附錄及鈴鐺通知。'];
+      return [
+        ['lamp_lin','祖戶的油銀另有收據。'],
+        ['lamp_young','合家那只封套已在這裡。另一只也該是同一天收的。'],
+        ['lamp_chen','畫圖的人用毛筆。夾圖的人用鉛筆，還在廟裡管事。'],
+        ['echo','校音單上，一筆是一槌。有人專等槌聲停了才答話。'],
+        ['lamp_chuntao','有人年年替她點燈，卻不肯把她的名字寫上去。'],
+        ['plaque_back','匾底那層漆，從正殿望上去還看得見。'],
+        ['fortune_5','匾背第一道籤痕旁刻著「食」。'],
+        ['fortune_20','第二道籤痕上沾了一點硃砂。'],
+        ['fortune_13','第三道籤痕刻得最深，像一條水路。'],
+        ['amulet_truth','她等的是那一晚沒領的飯。香煙一起，符上的舊墨才會回潮。'],
+        ['bwei_consent','問過了林家，誰問過她願不願意領回這個名？'],
+        ['name_restored','當年替她登記的人，把名字留在了供飯單裡。'],
+        ['bwei_depart','她肯領名。至於肯不肯走，還沒人問。'],
+        ['finish','送行帖有兩個摺痕。茶亭那頭，還有人等著校碑。']
+      ].find(([id])=>!hasClue(id));
     }
-    const hintLocations={
-      lamp_lin:'燈牆甲列由祖戶開始查。',
-      lamp_young:'循甲五騎縫印，找甲列的林姓文昌燈。',
-      lamp_chen:'家書封套蓋著乙二的收件章。查看同號巡驗單。',
-      echo:'回到木魚台，依管理戶備忘完成一巡，最後不要再敲。',
-      lamp_chuntao:'核對校音紀錄回傳的位置，再打開該燈續錄。',
-      plaque_back:'舊匾仍懸在正殿，可以查閱它的落款。',
-      fortune_5:'在求取靈籤中問供食；先請得一聖筊，抽出後另連得三聖筊。',
-      fortune_20:'沿舊籤次序再問一次，對照符面與符背。',
-      fortune_13:'再問遠行之禮，勿以賀歲之禮代之。',
-      amulet_truth:'乙七寫了兩樣未領之物；供桌不可再添其他供品。上香禮成後，才可繞爐三匝。',
-      bwei_consent:'「依簿記請示」已出現關於本人姓名的事項。',
-      name_restored:'在乙七的登記明細找原件更正欄，查顯影密註所載原名。',
-      bwei_depart:'請在「依簿記請示」確認她是否願意離開。',
-      finish:'依最後一次請示記錄準備兩種遠送紙帛。若仍在意舊地，可重閱沿革附錄。'
-    };
-    let hintTier=0;
-    let lastDutyStage='';
-    function renderDutyHint(advance=false){
-      const [stage,subtle,explicit]=currentDutyHint();
-      if(lastDutyStage!==stage){lastDutyStage=stage;hintTier=0;}
-      if(advance)hintTier=Math.min(hintTier+1,2);
-      const h=document.getElementById('dutyHint'),b=document.getElementById('dutyHintBtn');
-      h.textContent=hintTier===0?'值守備忘　'+subtle:hintTier===1?'複核註記　'+(hintLocations[stage]||subtle):'複核步驟　'+explicit;
-      b.textContent=hintTier===0?'查閱複核備忘':hintTier===1?'展開詳細步驟':'收起詳細步驟';
+    function renderDutyHint(){
+      document.getElementById('dutyHint').textContent='頁邊小字　'+currentDutyHint()[1];
     }
-    document.getElementById('dutyHintBtn').addEventListener('click',()=>{if(hintTier>=2){hintTier=0;renderDutyHint();}else renderDutyHint(true);});
     function openLedgerModal() {
       const started=hasClue('lamp_lin');
       document.getElementById('dutyHint').parentElement.hidden=!started;
@@ -2588,8 +2633,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     function compareNotes(){
       const note=document.getElementById('collation');
       if(hasClue('carbon')){note.textContent='已歸檔。背板夾頁的簽收聯已送至右上角通知匣。';return}
-      if(!hasAll(['lamp_young','lamp_chen'])||document.getElementById('archiveNo').selectedIndex!==2){note.textContent='影本無法合頁。請到平安燈比對甲七信封和乙二巡驗單上相同的號碼。';return}
-      if(!hasClue('bwei_land')){note.textContent='地目待核。請到求籤擲筊，依簿記請示土地是否一向屬於林家。';return}
+      if(!hasAll(['lamp_young','lamp_chen'])||document.getElementById('archiveNo').selectedIndex!==2){note.textContent='兩紙案號不合。封套上的藍印還看得清末幾個字。';return}
+      if(!hasClue('bwei_land')){note.textContent='地目待核。「林氏祖產」四字旁，缺了一筆筊記。';return}
       if(document.getElementById('landClaim').selectedIndex!==3){note.textContent='六袋穀兩冊都有。按印的人能替誰做主？請再讀陳阿月訪談。';return}
       recordClue('carbon','第十七號 · 背板夾頁','重修時把後廂門鋸成兩片，一片作燈櫃背板，另一片送去做茶亭長凳的座板。背面黏著一張灶下簿。請在鈴鐺通知匣查收掃描回條。');
       compareNotes();
