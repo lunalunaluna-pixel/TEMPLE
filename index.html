@@ -1365,11 +1365,13 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       echo:'最後一響比前七響輕得多。有人在另一面用指節敲。',
       lamp_chuntao:'抄寫人把「病歿」二字擠在日期和工食之間，墨色與「隨嫁」相同。',
       plaque_back:'三道刻痕，寬窄恰與籤枝相合。',
-      amulet_truth:'名籍塗改，例須本人允筊。親屬不得代認。',
+      amulet_truth:'更正簿夾有三欄未結：歿由、婚契、匾款。末頁另有三道空欄，分記責由、代領、原名。名籍塗改，例須本人允筊，親屬不得代認。',
       bwei_consent:'原代登那一頁，底下多出一行空格。',
       name_restored:'領名、出門，各有一方筊印。後一格還空著。',
       bwei_depart:'帳房每年把壽、福兩封留給祖戶。其餘兩封，舊帳上各記一份。'
     };
+    for(const item of state.clues)if(item.id==='amulet_truth')
+      item.text=item.text.replace(/\n\n名籍塗改，例須本人允筊。親屬不得代認。/,'');
     for(const item of state.clues)if(ledgerMargins[item.id]&&!item.text.includes(ledgerMargins[item.id]))item.text+='\n\n'+ledgerMargins[item.id];
     for(const src of DEFAULT_LAMPS.filter(x=>x.clueId)){
       const lamp=state.lamps.find(x=>x.clueId===src.clueId);
@@ -1431,7 +1433,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
           edit.textContent=hasClue('witness')?'已附異議 · 只證本人到場':'覆核「全戶同意」';
           edit.disabled=hasClue('witness');
           edit.onclick=()=>{
-            if(!hasClue('name_restored')||!hasClue('bwei_responsibility')){edit.textContent='退件。原名未核，或卷內「獨責小姐」一問尚無筊記。';return}
+            if(!nameInquiryComplete()||!state.nameRestored||!hasClue('name_restored')){edit.textContent='退件。原名未核，或卷內「獨責小姐」一問尚無筊記。';return}
             const choices=document.createElement('div');
             for(const label of ['照原表，替六戶一併簽收','只證本人到場，保留其餘五戶空欄']){
               const btn=document.createElement('button');btn.textContent=label;btn.className='mailLink';
@@ -1469,6 +1471,37 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 
     const hasClue = id => state.clues.some(c => c.id === id);
     const hasAll = ids => ids.every(hasClue);
+    // A name correction requires both the archival inquiries and the three
+    // successive inquiries about responsibility, representation and consent.
+    const archivalInquiryIds = ['bwei_death','bwei_marry','bwei_shrine'];
+    const nameInquiryIds = [...archivalInquiryIds,'bwei_responsibility','bwei_stay','bwei_consent'];
+    const nameInquiryComplete = () => state.amuletRevealed && hasClue('amulet_truth') && hasAll(nameInquiryIds);
+    const departureComplete = () => nameInquiryComplete() && state.nameRestored && hasAll(['name_restored','fortune_13','bwei_depart']);
+
+    // Preserve finished endings and unrelated evidence in earlier saves.
+    // In an unfinished case, remove only downstream records which were reached
+    // without their now-required inquiries, so they can be performed again.
+    if (!state.endingReached) {
+      const invalid = new Set();
+      let prefix = state.amuletRevealed && hasClue('amulet_truth') && hasAll(archivalInquiryIds);
+      for (const id of nameInquiryIds.slice(3)) {
+        if (!prefix) invalid.add(id);
+        prefix = prefix && hasClue(id);
+      }
+      if (!prefix) {
+        ['name_restored','bwei_depart','witness'].forEach(id=>invalid.add(id));
+        if (state.nameRestored) {
+          const old = state.lamps.find(l=>l.isOld);
+          const origin = DEFAULT_LAMPS.find(l=>l.isOld);
+          if(old && origin) Object.assign(old,{name:origin.name,wish:origin.wish,note:origin.note});
+          state.nameRestored=false;
+        }
+      }
+      const prev=state.clues.length;
+      state.clues=state.clues.filter(c=>!invalid.has(c.id));
+      state.noticesRead=(state.noticesRead||[]).filter(id=>!invalid.has(id));
+      if (state.clues.length!==prev) {state.unreadClue=true;saveState();}
+    }
     const archiveIds = ['lamp_lin','lamp_young','lamp_chen','echo','lamp_chuntao','plaque_back'];
     const ritualIds = ['fortune_5','fortune_20','fortune_13'];
     function inspectPlaque() {
@@ -1960,12 +1993,16 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       {id:'marry',needs:['lamp_chuntao'],q:'春桃是自願隨小姐出嫁嗎？',result:'yin',reply:'兩凸。契上有押，仍未見她本人的指印。'},
       {id:'shrine',needs:['plaque_back'],q:'舊匾正反兩面，原本都是為本宮所刻嗎？',result:'yin',reply:'兩凸。匾背記林宅供案，正面才刻宮名；可參照舊供案的三籤。'},
       {id:'land',needs:['stone'],q:'這塊地從來都是林家的嗎？',result:'xiao',reply:'兩平。舊帳裡的六袋穀，借據說是三年地租，林家說是地價。茶亭長凳下的界址，兩邊都沒有抄進契裡。'},
-      {id:'responsibility',needs:['amulet_truth'],q:'春桃的死，只能歸責於林家小姐嗎？',result:'xiao',reply:'兩平。信上說林文裕上栓。拆門的木匠卻收了兩筆錢。一筆開栓，一筆拆下窗外新釘的木條。後一筆由誰付的，紙上剪了個方孔。'},
-      {id:'stay',needs:['amulet_truth'],q:'春桃願意繼續以代登姓名受供奉嗎？',result:'yin',reply:'兩凸。她未曾允許他人代領；先請示本人是否願意復名。'},
-      {id:'consent',needs:['amulet_truth'],q:'春桃願意取回自己的姓名嗎？',result:'sheng',reply:'一平一凸。原來寫「代登」的地方，墨跡慢慢散開了。'},
-      {id:'depart',needs:['name_restored','fortune_13'],q:'春桃願意離開此地嗎？',result:'sheng',reply:'一平一凸。她把賀壽祈福的兩封推回桌上。餘下兩封，一封水上開花，一封割斷舊契。'}
+      {id:'responsibility',needs:['amulet_truth',...archivalInquiryIds],q:'春桃的死，只能歸責於林家小姐嗎？',result:'xiao',reply:'兩平。信上說林文裕上栓。拆門的木匠卻收了兩筆錢。一筆開栓，一筆拆下窗外新釘的木條。後一筆由誰付的，紙上剪了個方孔。簽領欄倒是早已填好。她死後，還是由同一家人替她點燈。'},
+      {id:'stay',needs:['amulet_truth',...archivalInquiryIds,'bwei_responsibility'],q:'春桃願意繼續以代登姓名受供奉嗎？',result:'yin',reply:'兩凸。她未曾允許他人代領。舊簿的代登名旁，有一行被刮掉的字：「姓名由本人具認。」'},
+      {id:'consent',needs:['amulet_truth',...archivalInquiryIds,'bwei_responsibility','bwei_stay'],q:'春桃願意取回自己的姓名嗎？',result:'sheng',reply:'一平一凸。原來寫「代登」的地方，墨跡慢慢散開了。'},
+      {id:'depart',needs:['name_restored','fortune_13','amulet_truth',...nameInquiryIds],q:'春桃願意離開此地嗎？',result:'sheng',reply:'一平一凸。她把賀壽祈福的兩封推回桌上。餘下兩封，一封水上開花，一封割斷舊契。'}
     ];
-    function availableCaseQuestions(){return caseQuestions.filter(q=>hasAll(q.needs));}
+    function availableCaseQuestions(){
+      return caseQuestions.filter(q=>hasAll(q.needs) &&
+        (!['responsibility','stay','consent'].includes(q.id)||state.amuletRevealed) &&
+        (q.id!=='depart'||(nameInquiryComplete()&&state.nameRestored)));
+    }
     let lastQuestionSignature='';
     function refreshCaseQuestions(){
       const select=document.getElementById('storyBweiSelect'), panel=document.getElementById('storyBweiPanel');
@@ -1986,8 +2023,11 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     let isTossing = false;
     document.getElementById('tossBweiBtn').addEventListener('click', () => {
       if (isTossing||drawing) return;
+      if(state.endingReached)return;
+      const requested=document.getElementById('storyBweiSelect').value;
+      const selected=availableCaseQuestions().find(q=>q.id===requested);
+      if(requested&&!selected){refreshCaseQuestions();return showToast('前案筊記尚未齊備。');}
       isTossing = true;
-      const selected=availableCaseQuestions().find(q=>q.id===document.getElementById('storyBweiSelect').value);
       document.getElementById('storyBweiSelect').disabled=true;
       playBweiSound();
       const titleEl = document.getElementById('bweiResultTitle');
@@ -2317,10 +2357,10 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       const hasShouOrFu = (log['壽金'] || 0) > 0 || (log['福金'] || 0) > 0;
 
       if (state.sincerity <= 10 || state.tabooStrikes >= 5) { triggerEnding('bad'); return; }
-      if(hasClue('lamp_lin') && !hasShouOrFu && (hasLotus||hasYi) && !(state.amuletRevealed && state.nameRestored && hasClue('fortune_13') && hasClue('bwei_depart') && hasLotus && hasYi)){
+      if(hasClue('lamp_lin') && !hasShouOrFu && (hasLotus||hasYi) && !(departureComplete() && hasLotus && hasYi)){
         if(!confirm('遠送尚未備齊，請先查看簿記的頁邊小字。仍要結束本次值守嗎？')) return;
       }
-      if (state.amuletRevealed && state.nameRestored && hasClue('fortune_13') && hasClue('bwei_depart') && hasLotus && hasYi && !hasShouOrFu) {
+      if (departureComplete() && hasLotus && hasYi && !hasShouOrFu) {
         triggerEnding('true');
       } else if (hasShouOrFu && !hasLotus) {
         triggerEnding('false');
@@ -2410,7 +2450,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       document.getElementById('ldWish').textContent = l.wish || '平安順遂';
       document.getElementById('ldNote').textContent = l.note || '一般信徒線上登記。';
       lampDetailModal.classList.remove('hidden');
-      document.getElementById('nameCorrection').classList.toggle('hidden', !l.isOld || !state.amuletRevealed || !hasClue('bwei_consent') || state.nameRestored);
+      document.getElementById('nameCorrection').classList.toggle('hidden', !l.isOld || !nameInquiryComplete() || state.nameRestored);
       document.getElementById('correctionInput').value='';
       document.getElementById('correctionStatus').textContent='';
 
@@ -2437,7 +2477,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     });
 
     document.getElementById('correctionBtn').addEventListener('click',()=>{
-      if (!state.amuletRevealed || !hasClue('bwei_consent') || state.nameRestored || !activeLamp?.isOld) return;
+      if (!nameInquiryComplete() || state.nameRestored || !activeLamp?.isOld) return;
       const input=document.getElementById('correctionInput');
       if (input.value.trim() !== '春桃') {
         document.getElementById('correctionStatus').textContent='原件不符。墨字慢慢退去。';
@@ -2516,6 +2556,11 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         ['fortune_20','第二道籤痕上沾了一點硃砂。'],
         ['fortune_13','第三道籤痕刻得最深，像一條水路。'],
         ['amulet_truth','她等的是那一晚沒領的飯。香煙一起，符上的舊墨才會回潮。'],
+        ['bwei_death','病歿兩字，何以與舊籍的指印一樣新？'],
+        ['bwei_marry','奩單收了她的身契，卻沒有她的押字。'],
+        ['bwei_shrine','宮名與林宅供款，何以刻在同一面木頭的兩側？'],
+        ['bwei_responsibility','門外有人落栓，窗外又有人釘木。為何卷宗只記小姐一人？'],
+        ['bwei_stay','她生前被人代領，死後又被人代登。那盞燈是誰的願？'],
         ['bwei_consent','問過了林家，誰問過她願不願意領回這個名？'],
         ['name_restored','當年替她登記的人，把名字留在了供飯單裡。'],
         ['bwei_depart','她肯領名。至於肯不肯走，還沒人問。'],
