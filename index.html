@@ -599,7 +599,37 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 #tab-incense .offering-btn[aria-pressed=true]{background:#572217}
 #tab-incense .offering-btn img{pointer-events:none}
 </style><style>.calendar-bar #templeDate{white-space:nowrap;font-variant-numeric:normal;letter-spacing:0;font-size:11px}@media(max-width:360px){.calendar-bar #templeDate{font-size:10px}.calendar-bar #headerStatusText{font-size:9px;letter-spacing:0}}</style><style id="seal-v15">.temple-brand .temple-seal{display:block!important;box-sizing:border-box;width:38px;height:38px;padding:0;border:0;outline:0;flex:0 0 38px;color:#a32b22}.temple-brand .temple-seal svg{display:block;width:100%;height:100%;max-width:none;max-height:none}@media(max-width:350px){.temple-brand .temple-seal{width:30px;height:30px;flex-basis:30px}}</style>
-<style>#plaqueTitle,#plaqueSub{direction:ltr;unicode-bidi:isolate}#coupletLeft,#coupletRight{writing-mode:vertical-rl;direction:ltr;text-orientation:upright}</style></head>
+<style>#plaqueTitle,#plaqueSub{direction:ltr;unicode-bidi:isolate}#coupletLeft,#coupletRight{writing-mode:vertical-rl;direction:ltr;text-orientation:upright}</style><style id="v26-polish">
+/* The ordinary website retains its original layout. */
+#watchSlip{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:min(92%,400px);padding:9px 14px;box-shadow:0 3px 15px #0008;border:1px solid #795437;border-radius:4px;font-size:12px;line-height:1.5;letter-spacing:.06em;background:#211811ed;white-space:pre-line;z-index:45}
+#watchSlip[hidden]{display:none!important}
+#appShell[data-unease="2"] #deityAura,#appShell[data-unease="3"] #deityAura{filter:saturate(.75) brightness(.84)}
+#appShell[data-unease="3"] .hall{box-shadow:inset 0 -24px 32px -30px #000}
+#appShell[data-unease="3"] #deityAura::after{display:none}
+.v26-source{margin:10px 0;border:1px solid #bda47c;border-radius:6px;background:#fff9e9a8;padding:9px;color:#503728;font-size:12px;line-height:1.65}
+.v26-source summary{cursor:pointer;font-weight:bold;color:#804d35}
+.v26-source button {border:1px solid #bda47c;border-radius:4px;background:#fffaf0;color:#663d2c;padding:8px 10px;min-height:36px;cursor:pointer}
+.v26-source select{width:100%;background:#fffaf0;color:#462d20;border:1px solid #bda47c;border-radius:4px;padding:7px;margin-top:3px}
+.v26-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.v26-print{height:64px;display:grid;place-items:center;background:#e7d8b9;border:1px solid #bba17a;position:relative;overflow:hidden}
+.v26-mark{width:36px;height:44px;border-radius:47%;background:repeating-radial-gradient(ellipse at 52% 40%,#713c38 0 1px,transparent 1px 3px);transform:rotate(-12deg);opacity:.75;position:relative}
+.v26-mark:after{content:"";position:absolute;background:#e7d8b9;left:9px;top:17px;width:14px;height:4px;transform:rotate(-35deg)}
+.v26-mark.seal{border:2px solid #a34b3e;border-radius:0;background:none;transform:none;color:#8d362f;display:grid;place-items:center;font-size:16px}
+.v26-mark.seal:after{display:none}
+.v26-mark.seal:before{content:"林"}
+.v26-facsimile{margin:12px 0;padding:12px;background:#f1e5ca;color:#4c3428;border:1px solid #b39770;border-radius:5px;text-align:left;font-size:13px;line-height:1.7}
+.v26-facsimile h3{border-bottom:1px solid #b39770;padding-bottom:5px;margin-bottom:6px;letter-spacing:.12em;color:#773b2b;font-weight:bold}
+.v26-facsimile .stamp{display:inline-block;border:1px solid #98433b;padding:2px 6px;color:#98433b;transform:rotate(-4deg)}
+.v26-facsimile .row{display:grid;grid-template-columns:5em 1fr;border-bottom:1px solid #c8b596;padding:5px 0;gap:8px}
+.v26-facsimile .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.v26-facsimile .cells span{border:1px solid #b39770;min-height:44px;padding:5px;font-size:11px}
+.v26-facsimile .cells span:first-child{color:#884336}
+#endingBody details summary{cursor:pointer;color:#e9cc92;min-height:36px}
+#endingBody details p{margin-top:10px}
+#endingBody .v26-source{background:#f1e5ca;color:#503728}
+#endingBody .v26-source summary{color:#633a28}
+@media(prefers-reduced-motion:reduce){#watchSlip{transition:none}.v26-facsimile .stamp{transform:none}}
+</style></head>
 <body>
 
   <div class="app-shell" id="appShell">
@@ -1227,28 +1257,48 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
   <aside id="watchSlip" hidden aria-live="polite"></aside>
   <script>
     let visit=0;
+    const watchPages={
+      amulet_truth:['門禁簿 · 未存檔頁','外側落栓。','內側應門。','領人欄已填。','門外無人。'],
+      name_restored:['乙七 · 續登資料','原籍：已核。','代登申請：重新送件。','退件。'],
+      bwei_depart:['電子交班簿','出門一人。','執筆一人。','執筆姓名：本機使用者。']
+    };
     function nightWatch(id){
-      const pages={
-        amulet_truth:['後廂門禁　八月十三　亥時','外側落栓。','內側應門一次。','外側無人。','內側又應了一次。','「聽見了，別再應。外頭在點人。」'],
-        name_restored:['乙七　撤銷代登。','後廂尚有一人。','留守人欄蓋著你的閱訖章。'],
-        bwei_depart:['乙七　准予離宮。','續登申請　林宅代辦','退件。','續登申請　林宅代辦','退件。','門外的手，還在往縫裡塞紅紙。']
-      };
-      if(!pages[id])return;
-      const slip=document.getElementById('watchSlip'),token=++visit;
-      if(id==='amulet_truth')return;
-      const lines=pages[id];
+      if(!watchPages[id]||state.endingReached)return;
+      const slip=document.getElementById('watchSlip'),token=++visit,lines=watchPages[id];
       lines.forEach((line,i)=>setTimeout(()=>{
         if(token!==visit||state.endingReached||document.hidden)return;
         slip.hidden=false;slip.textContent=lines[0]+(i?'\n'+line:'');
-        if(i && i<lines.length-1)playMuyuSound(-280-i*23);
-      },650+i*1450));
-      setTimeout(()=>{if(token===visit)slip.hidden=true},1800+lines.length*1450);
+        if(i===1||i===3)roomSound(id==='amulet_truth'?'door':'paper');
+      },450+i*1150));
+      setTimeout(()=>{if(token===visit)slip.hidden=true},1000+lines.length*1150);
     }
-    document.addEventListener('pointerdown',()=>{visit++;document.getElementById('watchSlip').hidden=true});
+    function roomSound(kind){
+      if(!state.soundOn||document.hidden)return;
+      try{
+        ensureAudio();if(!audioCtx||audioCtx.state!=='running')return;
+        const t=audioCtx.currentTime, len=kind==='door'?.32:.18;
+        const buf=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*len),audioCtx.sampleRate),samples=buf.getChannelData(0);
+        for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*Math.exp(-i/(samples.length*.18));
+        const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+        src.buffer=buf;filter.type='bandpass';filter.frequency.value=kind==='door'?260:1300;filter.Q.value=.8;
+        gain.gain.value=kind==='door'?.075:.04;src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start(t);
+      }catch(e){}
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){visit++;document.getElementById('watchSlip').hidden=true}});
     // =========================================================
     // 狀態管理與 localStorage
     // =========================================================
-    const STORAGE_KEY = 'lingyou_temple_mystery_v12'; // 新故事獨立存檔，保留舊版
+    const STORAGE_KEY = 'lingyou_temple_mystery_v12'; // 相容舊版
+    const HISTORY_KEY='lingyou_temple_case_history_v26';
+    const endNames={true:'還名天明',hidden:'五戶未到',false:'香火不斷',bad:'問心有愧'};
+    function readHistory(){try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}}
+    function rememberEnding(type){
+      const key=type==='true'&&hasClue('witness')?'hidden':type;
+      const history=readHistory();
+      if(history[key])return;
+      history[key]={at:new Date().toISOString(),documents:state.clues.length};
+      try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}catch(e){}
+    }
 
     // 現行燈籍與歷年續燈影本分開，所有燈位初見皆相同。
     function roc(d){return '民國'+(d.getFullYear()-1911)+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'}
@@ -1314,7 +1364,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       modernLamp('乙五','平安燈','何秀玉','身體健康','10 月 03 日'),
       modernLamp('乙六','財神燈','宋瑞芳','財源廣進','10 月 19 日'),
       modernLamp('乙七','平安燈','林宅代登','平安順遂','01 月 12 日','林宅捐助燈位，每年由家屬代辦，不列另收款項。',{
-        isOld:true,clueId:'lamp_chuntao',clueTitle:'乙七 · 舊籍影本',clueText:'【林宅工食簿｜光緒十三年（1887）丁亥八月十三日・殘件】\n婢春□，溪上社人，約十九歲，工食抵母債。光緒七年（1881）七月初一立契，服役六年，光緒十三年七月期滿。期滿處另貼一條「隨小姐出嫁」，押字是太太的。\n\n【灶下別紙｜光緒十三年（1887）八月十三日・夾件】\n「姊留渡口送行之供，清茶一盞、素果一盤，合二項，未領。」翌晨（八月十四日），工食簿添「病歿」，未署經手人。\n\n【工銀收條｜光緒八年至十三年（1882–1887）・共六張】\n頭五張（八年至十二年）均寫「母領」，各有一枚指印。末張（十三年）押的是林太太的印，款項移入小姐奩內。\n\n【當日雜記｜光緒十三年（1887）八月十三日・未署名】\n記一女子所言：「我娘前年（光緒十一年）便死了。去年按的是誰的手？」\n\n【修祠移木記｜光緒十四年（1888）・節錄】\n「林宅舊供案款仍在今正殿宮名匾背。」\n\n【移交抄錄註｜民國七十四年（1985）】\n以上夾在林宅捐助的代登燈籍內，據舊件影印及抄錄。工銀收條未見原領人親押。'
+        isOld:true,clueId:'lamp_chuntao',clueTitle:'乙七 · 舊籍影本',clueText:'【林宅工食簿｜光緒十三年（1887）丁亥八月十三日・殘件】\n婢春□，溪上社人，約十九歲，工食抵母債。光緒七年（1881）七月初一立契，服役六年，光緒十三年七月期滿。期滿處另貼一條「隨小姐出嫁」，押字是太太的。\n\n【灶下別紙｜光緒十三年（1887）八月十三日・夾件】\n「姊留渡口送行之供，清茶一盞、素果一盤，合二項，未領。」翌晨（八月十四日），工食簿添「病歿」，未署經手人。\n\n【工銀收條｜光緒八年至十三年（1882–1887）・共六張】\n頭五張（八年至十二年）均寫「母領」，各有一枚指印。末張（十三年）押的是林太太的印，款項移入小姐奩內。影印時每張收條的右下角另作局部放大，供核對押記。\n\n【當日雜記｜光緒十三年（1887）八月十三日・未署名】\n記一女子所言：「我娘前年（光緒十一年）便死了。去年按的是誰的手？」\n\n【修祠移木記｜光緒十四年（1888）・節錄】\n「林宅舊供案款仍在今正殿宮名匾背。」\n\n【移交抄錄註｜民國七十四年（1985）】\n以上夾在林宅捐助的代登燈籍內，據舊件影印及抄錄。工銀收條未見原領人親押。'
       }),
       modernLamp('乙八','平安燈','許美玲','心想事成','11 月 27 日'),
       modernLamp('乙九','姻緣燈','鄭嘉宏','諸事圓滿','12 月 01 日')
@@ -1400,7 +1450,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       echo: ['校音紀錄 · 第八響','手敲七響，停手後收音八響。最後一聲很輕，從乙列背板傳來。林宅代燈的玻璃由內側起霧。'],
       wrong_incense: ['供案巡驗','煙流與排風方向相反。供案上的影子沒有跟著香火移動。'],
       plaque_back: ['牌匾夾層 · 舊供案款','【舊匾背刻｜光緒十三年（1887）丁亥仲秋・原木】\n「林宅後廂」。供案角落另有一個「送」字。符式背款「三匝還舊字」。紙帛簿分列上呈、遠送兩欄；後者不得代領。\n\n【正面題匾｜光緒十四年（1888）・原木】\n修祠時以舊供案木翻面題宮名；此木不是後廂門板。\n\n【現場比對｜匾底刻痕】\n新舊刀痕交疊，另有「供食、符字、歸途，分三事求籤」。'],
-      amulet_truth: ['過爐顯影 · 硃砂密註','【顯影比對｜符背及送行單】\n符背的硃砂字與送行單背款重合。原本殘缺的名字在符背第一次完整透出：「春桃」。\n\n【送行信｜光緒十三年（1887）丁亥八月十三日・林家小姐代筆】\n「阿姊，我在這裡叫春桃。妳來領我，報這個名才找得到。這是我自己留下的名字，別再替我改。太太說陪嫁過去，姑爺要收房，小姐也攔不住。我六年做滿了，不去。妳拿回曬穀場的借契，我留自己的那張。今晚照舊，妳敲七下，我應一聲，妳再推門。」末行「我不怨小姐」被指甲刮穿了。紙折裡還有一句小字：「若她們問，是我自己要走的。別讓小姐替我認。」\n\n【門禁簿｜同夜・另頁】\n領人欄蓋「親姊領訖」，時刻卻早於後頁所載姊姊到門的時刻。\n\n【林宅工銀殘帳｜光緒十三年（1887）八月十四日】\n木匠領銀兩筆：一筆記開門栓，一筆記拆窗外新釘木條。後筆付銀人處被剪去一角；兩筆簽領欄均已填妥。'],
+      amulet_truth: ['過爐顯影 · 硃砂密註','【顯影比對｜符背及送行單】\n符背的硃砂字與送行單背款重合。原本殘缺的名字在符背第一次完整透出：「春桃」。\n\n【送行信｜光緒十三年（1887）丁亥八月十三日・林家小姐代筆】\n「阿姊，我在這裡叫春桃。妳來領我，報這個名才找得到。這是我自己留下的名字，別再替我改。妳上回帶來的竹篾我還收著，等回去，我把那隻歪腳的籃子編完。妳不要再替我收拾了。太太說陪嫁過去，姑爺要收房，小姐也攔不住。我六年做滿了，不去。妳拿回曬穀場的借契，我留自己的那張。今晚照舊，妳敲七下，我應一聲，妳再推門。」末行「我不怨小姐」被指甲刮穿了。紙折裡還有一句小字：「若她們問，是我自己要走的。別讓小姐替我認。」\n\n【門禁簿｜同夜・另頁】\n領人欄蓋「親姊領訖」，時刻卻早於後頁所載姊姊到門的時刻。\n\n【林宅工銀殘帳｜光緒十三年（1887）八月十四日】\n木匠領銀兩筆：一筆記開門栓，一筆記拆窗外新釘木條。後筆付銀人處被剪去一角；兩筆簽領欄均已填妥。'],
       name_restored: ['更正附頁 · 原籍','【更正現場｜乙七原籍】\n移開代登紙條，下面壓著林家小姐的手稿。\n\n【林家小姐未寄家書｜光緒十三年（1887）八月十四日後・日期殘缺】\n「娘，我自己也不願嫁。那晚妳說，留住她，我就不必獨自過門。我把她姊姊來接人的時辰告訴了妳。我只求妳把我的八字換掉。妳怎麼把她的也送過去給人挑？」\n\n【姊姊轉述口信｜所述為八月十三日入後廂前・抄錄日不詳】\n「小姐，信是我央妳寫的。妳替我多寫的那句，勞妳劃掉。我沒有說原諒妳。」'],
       witness: ['退回代簽 · 灶下簿','【簽收聯｜現行系統・覆核紀錄】\n六戶各留一欄。你只確認看過這張紙，不替舊帳中的戶或今日後人表示同意。\n\n【異常附頁｜民國七十四年（1985）訪談抄紙】\n掃描末頁夾著當年錄音抄紙，原本空著的末行透出一行字，筆跡竟和陳阿月的手稿相同：「這下我可以翻凳子了。」'],
       stone: ['重修碑文 · 未刊訪談','【未刊口述｜民國七十四年（1985）・陳阿月錄音】\n據陳阿月轉述外婆親歷，溪上社借出的曬穀地，三年後仍未歸還。當年同意收穀按印的人與後來討地的人，是她外婆的親哥哥和外婆。\n\n【校勘與整理｜民國七十四年（1985）、民國一一三年（2024）】\n刪去口述的是她兒子陳添財。二〇二四年由阿月孫女據原錄音整理。收穀、借地及讓渡之效力仍有歧異。'],
@@ -1418,6 +1468,37 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     if(state.nameRestored){
       const old=state.lamps.find(l=>l.isOld);
       if(old){old.wish='原籍已復 · 停止續登';old.note='歷史名籍更正：春桃（本人選用之名）。依光緒十三年丁亥八月十三日原件，於本次值守復登；保留原件不改寫。代登撤銷，乙七停止續登，病歿註記存疑。';}
+    }
+    function receiptComparison(){
+      const details=document.createElement('details');details.className='v26-source';
+      details.innerHTML='<summary>工銀收條 · 押記局部影像</summary><p>光緒八年至十三年。每張取同一尺寸局部；原紙未見，僅供影本校勘。</p><div class="v26-compare"></div><button type="button">併列核記</button><p role="status" style="margin-top:6px"></p>';
+      const grid=details.querySelector('.v26-compare'),status=details.querySelector('[role=status]');
+      const selects=[];
+      ['甲件','乙件'].forEach((label,i)=>{
+        const wrap=document.createElement('label');wrap.textContent=label;
+        const sel=document.createElement('select');sel.setAttribute('aria-label',label+'收條年份');
+        sel.add(new Option('選取年份',''));['八','九','十','十一','十二','十三'].forEach((n,j)=>sel.add(new Option('光緒'+n+'年',8+j)));
+        const print=document.createElement('span');print.className='v26-print';print.textContent='未選原件';
+        const caption=document.createElement('span');caption.style.cssText='display:block;font-size:11px';
+        sel.onchange=()=>{
+          print.replaceChildren();caption.textContent='';
+          if(!sel.value){print.textContent='未選原件';return}
+          const mark=document.createElement('span');mark.className='v26-mark'+(sel.value==='13'?' seal':'');print.append(mark);
+          const desc=sel.value==='13'?'林太太印：款移奩內':'母領：指印左下有一道相同缺墨';
+          print.setAttribute('aria-label',desc);caption.textContent=desc;
+        };
+        wrap.append(sel,print,caption);grid.append(wrap);selects.push(sel)
+      });
+      if(hasClue('receipt_match'))status.textContent='已附校勘：十二年與早期收條的押記重合。';
+      details.querySelector('button').onclick=()=>{
+        const values=selects.map(x=>Number(x.value));
+        if(!values.every(Boolean)||values[0]===values[1]){status.textContent='須取兩份不同年份的影本。';return}
+        if(values.includes(13)){status.textContent='此件已換林太太押印。另查仍寫「母領」的原件。';return}
+        if(!values.includes(12)){status.textContent='押記相似。再對照灶下雜記所載母親亡故的年份。';return}
+        recordClue('receipt_match','工銀收條 · 押記校勘','【影本併列｜光緒八年至十二年】十二年收條仍寫「母領」，其押記與早期收條連缺墨處也重合。與十三年灶下雜記（母親十一年亡故）互有矛盾。影本無法判定何人仿押，也不能由一枚押記推定本人到場。');
+        status.textContent='校勘附記已入卷。缺墨處亦重合；原領人是否到場，仍待核。';
+      };
+      return details;
     }
     function recordClue(id, title, text) {
       if(!hasClue('lamp_lin') && id!=='lamp_lin')return;
@@ -1444,7 +1525,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       ['echo','燈籍服務','乙列影本同步完成','乙列代登戶缺頁已補掃。重修誌原稿另有一段未刊口述，陳添財校訂的定稿沒有收進去。新版沿革資料與影本同日入檔。'],
       ['amulet_truth','系統顯示：光緒十三年八月十三日　亥時','名籍更正待確認','後廂門禁紀錄：尚有一名未領回原件。更正申請請由本人確認。'],
       ['name_restored','系統顯示：光緒十三年八月十四日　子時','代登事項已撤銷','乙七已恢復原名。林宅送來的續登申請尚未撤回。'],
-      ['carbon','檔案室 · 第十七號','掃描完成，待核簽收','【原件摘錄｜光緒十三年（1887）灶下簿】六戶欄僅一名領穀人，載「領穀人一，餘五戶未到」。\n\n【現行系統｜掃描簽收聯】將舊帳六戶自動列為「全戶同意」，並印「已閱即同意」。五戶原無簽押；與今日居民並無名籍對照。頁尾顯示你已讀過這封通知。'],
+      ['carbon','檔案室 · 第十七號','掃描完成，待核簽收','【原件摘錄｜光緒十三年（1887）灶下簿】六戶欄僅一名領穀人，載「領穀人一，餘五戶未到」。\n\n【現行系統｜掃描簽收聯】將舊帳六戶自動列為「全戶同意」，並印「已閱即同意」。五戶原無簽押；與今日居民並無名籍對照。承辦附註：有押記而未必本人到場的另一宗舊案，請併附燈籍工銀收條校記。頁尾顯示你已讀過這封通知。'],
       ['bwei_depart','系統顯示：光緒十三年八月十四日　未交班','遠送申請已受理','原登記人已應允。']
     ];
     function noticeIds(){return ['welcome',...(state.receipts||[]).map(x=>x[0]),...storyNoticeItems.filter(n=>hasClue(n[0])).map(n=>n[0])];}
@@ -1476,6 +1557,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
           edit.disabled=hasClue('witness');
           edit.onclick=()=>{
             if(!nameInquiryComplete()||!state.nameRestored||!hasClue('name_restored')){edit.textContent='退件。原名未核，或卷內「獨責小姐」一問尚無筊記。';return}
+            if(!hasClue('receipt_match')){edit.textContent='待附舊案校記。工銀收條影像仍在代登戶舊籍或簿記。';return}
             const choices=document.createElement('div');
             for(const label of ['照原表，替六戶一併簽收','只證本人到場，保留其餘五戶空欄']){
               const btn=document.createElement('button');btn.textContent=label;btn.className='mailLink';
@@ -1571,9 +1653,9 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       document.getElementById('ledgerBtn').firstElementChild.textContent=hasClue('lamp_lin')?'簿記':'紀錄';
       const vignette = document.getElementById('vignetteOverlay');
       const known = archiveIds.filter(hasClue).length + ['fortune_5','fortune_20','fortune_13'].filter(hasClue).length;
-      const unease = state.amuletRevealed || state.tabooStrikes >= 4 ? 3 : (hasClue('echo') && known >= 5 || state.tabooStrikes >= 2 ? 2 : (hasClue('echo') || known >= 3 || state.tabooStrikes >= 1 ? 1 : 0));
+      const unease = !hasClue('lamp_lin') ? 0 : state.amuletRevealed || state.tabooStrikes >= 4 ? 3 : (hasClue('echo') && known >= 5 || state.tabooStrikes >= 2 ? 2 : (hasClue('echo') || known >= 3 || state.tabooStrikes >= 1 ? 1 : 0));
       document.getElementById('appShell').dataset.unease = unease;
-      vignette.style.opacity = String(Math.min(0.66, unease * .10 + state.tabooStrikes * .075));
+      vignette.style.opacity = String(Math.min(0.40, unease * .085 + (hasClue('lamp_lin')?state.tabooStrikes:0) * .035));
       syncCalendar();
       const left = document.getElementById('lanternLeftText'), right = document.getElementById('lanternRightText');
       const cl = document.getElementById('coupletLeft'), cr = document.getElementById('coupletRight');
@@ -2519,7 +2601,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 
     let activeLamp = null;
     function openLampDetail(l) {
-      activeLamp=l;
+      activeLamp=l;document.getElementById('lampHistoryText').nextElementSibling?.classList.contains('v26-source')&&document.getElementById('lampHistoryText').nextElementSibling.remove();
       document.getElementById('ldSlot').textContent=l.slot||'臨時登記';
       document.getElementById('lampHistoryText').classList.add('hidden');
       document.getElementById('lampHistoryBtn').setAttribute('aria-expanded','false');
@@ -2539,7 +2621,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     document.getElementById('lampHistoryBtn').addEventListener('click',()=>{
       if(!activeLamp)return;
       const el=document.getElementById('lampHistoryText'), btn=document.getElementById('lampHistoryBtn');
-      if(!el.classList.contains('hidden')){el.classList.add('hidden');btn.setAttribute('aria-expanded','false');return;}
+      if(!el.classList.contains('hidden')){el.classList.add('hidden');if(el.nextElementSibling?.classList.contains('v26-source'))el.nextElementSibling.remove();btn.setAttribute('aria-expanded','false');return;}
       const l=activeLamp;
       el.classList.remove('hidden');btn.setAttribute('aria-expanded','true');
       if(!hasClue('lamp_lin')){
@@ -2551,6 +2633,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       if(l.clueId==='lamp_chen'&&!hasClue('lamp_young')){el.textContent='管理戶附件另存。原收件章隨林宅家書入卷，未見來件，暫不併檔。';return;}
       if(l.isOld && !hasClue('echo')){el.textContent='本期沿用上年度登記。早期影本尚未同步。';return;}
       el.textContent=l.clueId ? l.clueText : '上期已結清。本期續登資料與現行登記一致。';
+      if(l.isOld)el.after(receiptComparison());
       if(l.clueId){
         if(l.clueId==='lamp_chen' && !hasClue('lamp_chen'))state.echoBase=state.muyuCount;
         recordClue(l.clueId,l.clueTitle,l.clueText);
@@ -2656,6 +2739,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       if(!hasClue('stone'))return '帶盒上寫著「七十四年重修誌附錄」。那年沒刻完的話，現在有人抄了下來。';
       if(!hasClue('bwei_land'))return '六袋穀收了，地又算誰的？碑文只有一種說法，神前還沒有這一筆筊記。';
       if(!hasClue('carbon'))return '舊門移交附件併卷以後，只認新巡驗章。工料單的釘孔與家書封套的藍印，還有一處可相互印證。';
+      if(!hasClue('receipt_match'))return '另案工銀收條也有押記，灶下雜記裡卻有人早已不在。';
       if(!state.nameRestored||!hasClue('name_restored'))return '簽收聯與名籍用的是同一份承辦簿。原籍那欄尚空，回條仍擱在未結件裡。';
       return '一個人的名字已經還了。另發的那張簽收聯上，還有五格空著。';
     }
@@ -2676,10 +2760,24 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       const list = document.getElementById('ledgerList');
       list.innerHTML = !started ? `<div style="padding:16px;line-height:2.4;border-block:1px solid #bc976c">線上上香　${state.incenseTotal} 柱<br>靜心木魚　${state.muyuCount} 響<br>求取靈籤　${state.drawCount} 次<br>安燈查詢　請至「平安燈」選取燈位，查閱本期登記與續燈紀錄。</div>` : state.clues.map(c => `
         <div class="bg-white/60 border border-[#991b1b]/25 rounded-xl p-2.5">
-          <div class="font-bold text-[#991b1b] text-[11px] mb-1">${c.title}</div>
-          <p class="text-[11px] leading-relaxed whitespace-pre-line text-[#2b1812]">${c.text}</p>
+          <div class="font-bold text-[#991b1b] text-[11px] mb-1">${escapeHTML(c.title)}</div>
+          <p class="text-[11px] leading-relaxed whitespace-pre-line text-[#2b1812]">${escapeHTML(c.text)}</p>
         </div>
       `).join('');
+      if(started){
+        state.clues.forEach((c,i)=>{
+          const item=list.children[i];
+          if(c.id==='lamp_chuntao')item.append(receiptComparison());
+          if(watchPages[c.id]){
+            const journal=document.createElement('details');journal.className='v26-source';
+            const title=document.createElement('summary');title.textContent='本機同步異常 · 暫存';
+            const content=document.createElement('p');content.textContent=watchPages[c.id].join('\n');content.style.whiteSpace='pre-line';
+            const replay=document.createElement('button');replay.textContent='重讀同步紀錄';replay.onclick=()=>{ledgerModal.classList.add('hidden');nightWatch(c.id)};
+            journal.append(title,content,replay);item.append(journal);
+          }
+        });
+        if(Object.keys(readHistory()).length)list.append(historyPanel());
+      }
       ledgerModal.classList.remove('hidden');
     }
     document.getElementById('ledgerBtn').addEventListener('click', openLedgerModal);
@@ -2700,12 +2798,31 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       state.jossCount=0;state.jossLog=createInitialState().jossLog;
       document.getElementById('jossBlessingText').textContent='敬備紙帛，祈求平安順遂';
     }
+    function historyPanel(){
+      const details=document.createElement('details');details.className='v26-source';
+      const summary=document.createElement('summary');summary.textContent='歷次交班已結案紀錄';details.append(summary);
+      const history=readHistory();
+      Object.keys(endNames).filter(k=>history[k]).forEach(k=>{
+        const p=document.createElement('p');const when=new Date(history[k].at);
+        p.textContent=endNames[k]+' · '+(isNaN(when)?'日期未載':when.toLocaleDateString('zh-TW'))+' · '+history[k].documents+' 件簿記';details.append(p);
+      });
+      const p=document.createElement('p');p.textContent='已歸檔 '+Object.keys(endNames).filter(k=>history[k]).length+' 件不同結案。重置本次參拜不刪除此卷。';details.append(p);
+      return details;
+    }
+    function endingArtifact(type){
+      const hidden=type==='true'&&hasClue('witness'),wrap=document.createElement('section');wrap.className='v26-facsimile';
+      if(hidden)wrap.innerHTML='<h3>第十七號 · 簽收聯（修訂）</h3><div class="row"><span>覆核範圍</span><span>僅本人閱卷</span></div><div class="cells"><span>閱卷人<br>已附註</span><span>第二欄</span><span>第三欄</span><span>第四欄</span><span>第五欄</span><span>第六欄</span></div><p style="margin-top:8px">原簿五戶未簽押；現行同意欄保留空白。</p>';
+      else if(type==='true')wrap.innerHTML='<h3>平安燈 · 原籍更正回條</h3><div class="row"><span>乙七</span><span>春桃　○</span></div><div class="row"><span>續登</span><span>停止</span></div><div class="row"><span>歸還</span><span>本人領訖</span></div><p style="margin-top:8px"><span class="stamp">已結案</span>　晨間開門</p>';
+      else if(type==='false')wrap.innerHTML='<h3>線上安燈 · 自動續登完成</h3><div class="row"><span>燈位</span><span>新登</span></div><div class="row"><span>登記人</span><span>本機使用者</span></div><div class="row"><span>所願</span><span>永保本宮</span></div><p style="margin-top:8px"><span class="stamp">續登無期</span></p>';
+      else wrap.innerHTML='<h3>舊籍移交 · 承辦紀錄</h3><div class="row"><span>未嫁</span><span>父名代領</span></div><div class="row"><span>已嫁</span><span>夫名代領</span></div><div class="row"><span>經手</span><span>本機使用者</span></div><p style="margin-top:8px"><span class="stamp">代領已生效</span></p>';
+      return wrap;
+    }
     function triggerEnding(type) {
       if(!hasClue('lamp_lin'))return;
       if (autoMuyuTimer) {clearInterval(autoMuyuTimer);autoMuyuTimer=null; document.getElementById('autoMuyuBtn').textContent='自動連敲';}
       visit++;document.getElementById('watchSlip').hidden=true;
       state.endingReached = type;
-      saveState();
+      rememberEnding(type);saveState();
 
       const modal = document.getElementById('endingModal');
       const card = document.getElementById('endingCard');
@@ -2727,7 +2844,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
           <p>背面附姊姊口述的後來抄件，抄錄年月已漫漶。「我聽見她應了才推門。門栓在外頭，拿鐵絲纏死了。等我叫庄裡的人來拆，太太已經叫人把她抬走了。」</p>
           <p>春桃死在那一夜。誰把「病歿」填進簿子，沒有留下姓名；也沒有任何原件足以判明她確切的死因。翌年起，林家小姐每逢八月十四便託人送茶和果子來。收條從光緒十四年（1888）至昭和九年（1934），逐年共四十七張，紀年隨政權更替而變。她從未在收條上寫出那晚的事。林家後來的家譜附記：小姐生於同治八年（1869），卒於昭和十年（1935），約六十六歲。事發時約十八歲，昭和六年（1931）雕造新大媽時約六十二歲。後來家人只以林宅之名續記捐款，到了七十四年改列代登燈位。</p>
           <p>${hasClue('stone')?'你把陳阿月的口述和兩張契的影像一併附在沿革後面，註明借契為抄本、正本下落未明。天亮時，第一個來查閱的人在「喜捨」旁留了一行字。「我是溪上社的後人。那張借契只剩抄本嗎？正本還找得到嗎？」</p><p>三個月後，宮方送來一張照片。第三張長凳暫卸木座板，石腳翻了面，幾個孩子蹲在地上拿鉛筆拓字。陳添財也蹲在旁邊，手裡牽著捲尺。</p><p>相片背後是會議紀錄。第一案，地界留待兩邊會勘。第二案，明年食福仍借社埕。出借人一欄，這次空著。</p><p>末頁附了張退件單。「請把『溪上社全體同意』刪去。那天去量的只有我和我妹妹。」':'你把兩張契分開歸檔。春桃的名字留了下來。天亮時，宮方沿革仍寫著「林家喜捨圳旁空地」。'}</p>
-          ${hasClue('witness')?`<p>次年食福，第三張凳子的木座板正式卸下保存，石腳則另行安置。木匠把座板豎起來，隔著兩個舊栓眼，正好看見對面燈櫃裡的光。</p><p>陳添財帶來一疊印錯的回條。每張都印著「全戶同意」。他說以前只要戶長欄有一個人按手印，別的欄位就會自動跟著填滿。當年把燈簿搬上網，是他請人這樣寫的，老人家不用多跑一趟。</p><p>你記起來，春桃工銀收條上的五枚指印。你把光緒八年至十二年的影本疊起來，五枚指印連缺墨的位置都恰好重合。那五張收條很可能用了同一枚底樣，卻無法查明是誰何時重製；尤其最後一張，母親早已過世。</p><p>茶亭裡有個女人提筆，問能不能把她母親的話也附進去。你替她翻開新的一頁。這次，你看著她自己寫完。</p><p>散席後，網站跳出五則通知。你逐封打開。有人說不同意，有人只問，明年還能不能在那裡曬穀。</p>`:''}
+          ${hasClue('witness')?`<p>次年食福，第三張凳子的木座板正式卸下保存，石腳則另行安置。木匠把座板豎起來，隔著兩個舊栓眼，正好看見對面燈櫃裡的光。</p><p>陳添財帶來一疊印錯的回條。每張都印著「全戶同意」。他說以前只要戶長欄有一個人按手印，別的欄位就會自動跟著填滿。當年把燈簿搬上網，是他請人這樣寫的，老人家不用多跑一趟。</p><p>你把先前併列核過的工銀收條全部疊起來，五枚指印連缺墨的位置都恰好重合。那五張收條很可能用了同一枚底樣，卻無法查明是誰何時重製；尤其十二年的收條，母親早已過世。十三年已改由林太太押印。</p><p>茶亭裡有個女人提筆，問能不能把她母親的話也附進去。你替她翻開新的一頁。這次，你看著她自己寫完。</p><p>散席後，網站跳出五則通知。你逐封打開。有人說不同意，有人只問，明年還能不能在那裡曬穀。</p>`:''}
           <p>門外有人喊了一聲「阿妹」。這一回，沒有人替她答。</p>
         `;
         btn.className = 'w-full py-2.5 rounded-xl font-bold text-sm tracking-[0.2em] bg-[#f59e0b] text-[#240a04]';
@@ -2758,6 +2875,10 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
         btn.className = 'w-full py-2.5 rounded-xl font-bold text-sm tracking-[0.2em] bg-[#450a0a] text-[#fca5a5] border border-[#7f1d1d]';
       }
 
+      const narrative=document.createElement('details');const summary=document.createElement('summary');summary.textContent='交班後記與文書';narrative.append(summary);
+      while(body.firstChild)narrative.append(body.firstChild);
+      body.append(endingArtifact(type),narrative);
+      const archive=historyPanel();archive.style.color='#503728';body.append(archive);
       modal.classList.remove('hidden');
     }
 
@@ -2784,7 +2905,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     const publicSections=['About','Notice','Guide'];
     function openPublicInfo(section) {
       syncCalendar();publicInfoModal.firstElementChild.scrollTop=0;if(hasClue('carbon'))compareNotes();
-      document.getElementById('facadeCaption').textContent=state.nameRestored?'溪坪靈佑宮前殿　｜　門已開。請勿再替她關上。':state.amuletRevealed?'林宅後廂　｜　自乙七燈櫃內向外拍攝':hasClue('echo')?'溪坪靈佑宮前殿　｜　攝影位置：後廂門內':'溪坪靈佑宮前殿　｜　自下圳路望向廟埕';
+      document.getElementById('facadeCaption').textContent=state.nameRestored?'溪坪靈佑宮前殿　｜　門已開。請勿再替她關上。':state.amuletRevealed?'溪坪靈佑宮前殿　｜　影像檔名：後廂_門內（來源待核）':hasClue('echo')?'溪坪靈佑宮前殿　｜　檔案備註：攝影者欄空白':'溪坪靈佑宮前殿　｜　自下圳路望向廟埕';
       document.getElementById('editions').classList.toggle('hidden',!hasClue('echo'));
       document.getElementById('historyRevision').classList.toggle('hidden',!hasClue('echo'));
       publicInfoModal.classList.remove('hidden');
