@@ -629,6 +629,14 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 #endingBody .v26-source{background:#f1e5ca;color:#503728}
 #endingBody .v26-source summary{color:#633a28}
 @media(prefers-reduced-motion:reduce){#watchSlip{transition:none}.v26-facsimile .stamp{transform:none}}
+</style><style>
+/* 本宮頁內確認視窗：避免系統級 confirm 迫使瀏覽器退出全螢幕。 */
+#gameConfirmDialog{width:min(90vw,360px);margin:auto;border-radius:12px;padding:16px;max-height:85dvh;overflow:auto}
+#gameConfirmDialog::backdrop,#unfinishedArchive::backdrop{background:#0c0504b8}
+#gameConfirmDialog .confirm-actions{display:flex;gap:9px;margin-top:16px}
+#gameConfirmDialog .confirm-actions button{flex:1;min-width:0;min-height:44px;padding:9px 8px;font-size:13px;border-radius:5px;border:1px solid #bd9871}
+#gameConfirmCancel{background:#fff8ea;color:#78291f}
+#gameConfirmAccept{background:#78291f;color:#f9ebcc;font-weight:bold}
 </style></head>
 <body>
 
@@ -1126,6 +1134,14 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 <div class="mailHead"><strong>我的通知</strong><button id="exitMail" class="utility-icon" aria-label="關閉通知">✕</button></div>
 <div id="storyNotices" class="public-copy"></div>
 <button class="mailLink" id="toNews">查看宮務公告　›</button>
+</dialog>
+<dialog id="gameConfirmDialog" class="public-card" aria-labelledby="gameConfirmTitle" aria-describedby="gameConfirmMessage">
+  <div class="mailHead"><strong id="gameConfirmTitle">宮務確認</strong></div>
+  <p id="gameConfirmMessage" class="public-copy"></p>
+  <div class="confirm-actions">
+    <button type="button" id="gameConfirmCancel" autofocus>取消</button>
+    <button type="button" id="gameConfirmAccept">確定</button>
+  </div>
 </dialog>
 <dialog id="unfinishedArchive" class="public-card rounded-xl shadow-2xl p-4" style="width:min(90vw,360px);margin:auto" aria-labelledby="archiveDepartureTitle">
   <div class="mailHead"><strong id="archiveDepartureTitle">交班回條</strong></div>
@@ -2459,8 +2475,34 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     const furnaceStage = document.getElementById('furnaceStage');
     const furnaceFlame = document.getElementById('furnaceFlame');
 
+    const gameConfirmDialog=document.getElementById('gameConfirmDialog');
+    let pendingGameConfirm=null;
+    function openGameConfirm(message, accept, label='確定'){
+      if(gameConfirmDialog.open)return;
+      pendingGameConfirm=accept;
+      document.getElementById('gameConfirmMessage').textContent=message;
+      document.getElementById('gameConfirmAccept').textContent=label;
+      gameConfirmDialog.showModal();
+    }
+    function cancelGameConfirm(){
+      pendingGameConfirm=null;
+      if(gameConfirmDialog.open)gameConfirmDialog.close();
+    }
+    document.getElementById('gameConfirmCancel').onclick=cancelGameConfirm;
+    gameConfirmDialog.addEventListener('cancel',e=>{e.preventDefault();cancelGameConfirm();});
+    document.getElementById('gameConfirmAccept').onclick=()=>{
+      const action=pendingGameConfirm;
+      cancelGameConfirm();
+      if(action)action();
+    };
     document.getElementById('burnJossBtn').addEventListener('click', () => {
-      if(hasClue('lamp_lin')&&['壽金','福金'].includes(selectedJossType)&&!confirm('紙帛入爐後不能撤回，也可能影響本次結案。確定投入？'))return;
+      if(state.endingReached)return;
+      if(hasClue('lamp_lin')&&['壽金','福金'].includes(selectedJossType)){
+        openGameConfirm('紙帛入爐後不能撤回，也可能影響本次結案。確定投入？',burnSelectedJoss,'確定投入');
+      }else burnSelectedJoss();
+    });
+    function burnSelectedJoss(){
+      if(state.endingReached)return;
       playFireCrackle();
       state.jossCount++;
       if (!state.jossLog) state.jossLog = { '壽金': 0, '刈金': 0, '福金': 0, '蓮花金': 0 };
@@ -2483,7 +2525,7 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       jossEl.appendChild(document.querySelector('.joss-type-btn.active svg').cloneNode(true));
       furnaceStage.appendChild(jossEl);
       setTimeout(() => jossEl.remove(), 700);
-    });
+    }
 
     const unfinishedArchive=document.getElementById('unfinishedArchive');
     const hasPendingArchive=()=>!hasClue('witness')&&['stone','bwei_land','carbon'].some(hasClue);
@@ -2493,7 +2535,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
       concludeJoss(true);
     };
     document.getElementById('finishJossBtn').addEventListener('click',()=>concludeJoss(false));
-    function concludeJoss(acceptUnfinishedArchive=false) {
+    function concludeJoss(acceptUnfinishedArchive=false,acceptIncomplete=false) {
+      if(state.endingReached)return;
       if(bowing||isOrbiting||drawing||isTossing)return showToast('請待當前儀式完成。');if (state.jossCount === 0) { showToast('請先添燒紙錢'); return; }
       if(!hasClue('lamp_lin')){
         clearBatch();saveState();updateStatsUI();showToast('化金圓滿，敬祝闔家平安。');return;
@@ -2505,7 +2548,10 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
 
       if (state.sincerity <= 10 || state.tabooStrikes >= 5) { triggerEnding('bad'); return; }
       if(hasClue('lamp_lin') && !hasShouOrFu && (hasLotus||hasYi) && !(departureComplete() && hasLotus && hasYi)){
-        if(!confirm('本次交班紀錄尚未完備。仍要結案嗎？')) return;
+        if(!acceptIncomplete){
+          openGameConfirm('本次交班紀錄尚未完備。仍要結案嗎？',()=>concludeJoss(acceptUnfinishedArchive,true),'仍要結案');
+          return;
+        }
       }
       if (departureComplete() && hasLotus && hasYi && !hasShouOrFu) {
         if(hasPendingArchive()&&!acceptUnfinishedArchive){
@@ -2785,10 +2831,10 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     document.getElementById('okLedgerBtn').addEventListener('click', () => ledgerModal.classList.add('hidden'));
 
     document.getElementById('resetGameBtn').addEventListener('click', () => {
-      if (confirm('確定要重置此瀏覽器的參拜資料及燈籍查閱紀錄嗎？')) {
+      openGameConfirm('確定要重置此瀏覽器的參拜資料及燈籍查閱紀錄嗎？',()=>{
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
-      }
+      },'確定重置');
     });
 
     // =========================================================
@@ -2819,6 +2865,8 @@ body{font-family:"Noto Serif TC","Noto Serif CJK TC",serif}
     }
     function triggerEnding(type) {
       if(!hasClue('lamp_lin'))return;
+      cancelGameConfirm();
+      if(unfinishedArchive.open)unfinishedArchive.close();
       if (autoMuyuTimer) {clearInterval(autoMuyuTimer);autoMuyuTimer=null; document.getElementById('autoMuyuBtn').textContent='自動連敲';}
       visit++;document.getElementById('watchSlip').hidden=true;
       state.endingReached = type;
